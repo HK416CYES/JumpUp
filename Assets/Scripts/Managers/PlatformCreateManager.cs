@@ -27,7 +27,6 @@ public class PlatformCreateManager : MonoBehaviour
     public float maxX = 10f;          // 场景最右边界
     public float maxHeight = 2.5f;
     public float minHeight = 1.5f; // 平台生成的Y坐标范围
-    [SerializeField] private bool enableGenerationDiagnostics = true;
     private int allWeight = 0; // 所有平台的权重总和
     private Vector3? lastGeneratedPosition;
 
@@ -77,17 +76,6 @@ public class PlatformCreateManager : MonoBehaviour
 
         // 获取当前平台列表中最后一个生成的平台位置
         Vector3 lastPos = platformsActive[platformsActive.Count - 1].transform.position;
-        float highestY = float.MinValue;
-        Platform highestPlatform = null;
-        foreach (var platform in platformsActive)
-        {
-            if (platform != null && platform.transform.position.y > highestY)
-            {
-                highestY = platform.transform.position.y;
-                highestPlatform = platform;
-            }
-        }
-
         // 连续回收多个旧平台时，活动列表可能尚未保留上一次新平台；
         // 始终以前一次生成的平台为优先基准，保持生成链的高度间距。
         if (lastGeneratedPosition.HasValue && lastGeneratedPosition.Value.y > lastPos.y)
@@ -126,15 +114,6 @@ public class PlatformCreateManager : MonoBehaviour
 
         Vector3 newPos = new Vector3(newX, newY, 0);
         lastGeneratedPosition = newPos;
-
-        if (enableGenerationDiagnostics)
-        {
-            Debug.Log($"[PlatformGeneration] active={platformsActive.Count}, " +
-                      $"listLast={platformsActive[platformsActive.Count - 1].name}@{lastPos}, " +
-                      $"highest={highestPlatform?.name}@Y={highestY:F3}, " +
-                      $"selected={selectedPlatform.platformObject.name}, " +
-                      $"rangeY=[{minHeight:F3},{maxHeight:F3}], new={newPos}, deltaY={newY - lastPos.y:F3}");
-        }
 
         // 实例化新平台
         var platformObject = PoolManager.Instance.GetObj(
