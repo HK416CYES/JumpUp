@@ -55,7 +55,10 @@ public class PlatformCreateManager : MonoBehaviour
         for (var i = 0; i < platformPrefabs.Length; i++)
         {
             var index = i;
-            ABResMgr.Instance.LoadResAsync<GameObject>("prefab", platformPrefabs[index].platformName, prefab =>
+            var resourceName = platformPrefabs[index].platformObject == null
+                ? platformPrefabs[index].platformName
+                : platformPrefabs[index].platformObject.name;
+            ABResMgr.Instance.LoadResAsync<GameObject>("prefab", resourceName, prefab =>
             {
                 if (prefab != null) platformPrefabs[index].platformObject = prefab;
                 CompleteOne();

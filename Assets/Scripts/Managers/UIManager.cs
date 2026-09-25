@@ -57,6 +57,7 @@ public class UIManager : MonoBehaviour
     /// </summary>
     private void HeightUIUpdate()
     {
+        if (PlayerController.Instance == null || heightText == null || maxHistoryHeightText == null) return;
         //���������Ը߶�
         float playerHeight = PlayerController.Instance.transform.position.y - idleHeight;
 
@@ -89,6 +90,7 @@ public class UIManager : MonoBehaviour
     /// </summary>
     private void CoinsUIUpdate()
     {
+        if (GameManager.Instance == null || coinsText == null || shopCoinText == null) return;
         coinsText.text = GameManager.Instance.coins.ToString(); // ����UI��ʾ�Ľ������
         shopCoinText.text = GameManager.Instance.coins.ToString(); // �����̵���ʾ�Ľ������
     }

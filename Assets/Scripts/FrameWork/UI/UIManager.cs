@@ -81,14 +81,11 @@ namespace MyFrameWork {
 
                 _uiCamera = Object.Instantiate(cameraPrefab).GetComponent<Camera>();
                 Object.DontDestroyOnLoad(_uiCamera.gameObject);
-                var mainCamera = Camera.main;
-                if (mainCamera != null) {
-                    var data = mainCamera.GetUniversalAdditionalCameraData();
-                    if (data != null && !data.cameraStack.Contains(_uiCamera)) data.cameraStack.Add(_uiCamera);
-                }
+                _uiCamera.enabled = false;
 
                 _uiCanvas = Object.Instantiate(canvasPrefab).GetComponent<Canvas>();
-                _uiCanvas.worldCamera = _uiCamera;
+                if (_uiCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+                    _uiCanvas.worldCamera = _uiCamera;
                 Object.DontDestroyOnLoad(_uiCanvas.gameObject);
                 _bottomLayer = _uiCanvas.transform.Find("Bottom");
                 _midLayer = _uiCanvas.transform.Find("Mid");

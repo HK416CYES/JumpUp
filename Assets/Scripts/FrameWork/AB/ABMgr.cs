@@ -8,7 +8,7 @@ public class ABMgr : SingletonMonoAutoBase<ABMgr> {
     private readonly Dictionary<string, AssetBundle> _abDic = new();
     private AssetBundle _mainBundle = null;
     private AssetBundleManifest _mainManifest = null;
-    private readonly string _pathUrl = Application.streamingAssetsPath + '/';
+    private readonly string _pathUrl = Application.streamingAssetsPath + '/' + MainAbName + '/';
 
     private static string MainAbName {
         get {
