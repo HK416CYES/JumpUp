@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Base;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 public enum E_UILayer {
@@ -41,6 +43,15 @@ namespace MyFrameWork {
         private Camera _uiCamera;
         private Canvas _uiCanvas;
         private EventSystem _eventSystem;
+        private TextMeshProUGUI _heightText;
+        private TextMeshProUGUI _maxHistoryHeightText;
+        private TextMeshProUGUI _coinsText;
+        private Image _fog;
+        private float _idleHeight;
+        private float _maxHeight;
+        private float _maxHistoryHeight;
+        private bool _hasHeightBaseline;
+        private bool _historyHeightNoticed;
 
         private Transform _bottomLayer, _midLayer, _topLayer, _systemLayer;
         private Dictionary<string, PanelInfoBase> _panelDic = new();
@@ -91,6 +102,7 @@ namespace MyFrameWork {
                 _midLayer = _uiCanvas.transform.Find("Mid");
                 _topLayer = _uiCanvas.transform.Find("Top");
                 _systemLayer = _uiCanvas.transform.Find("System");
+                BindCanvasControls();
 
                 _eventSystem = Object.Instantiate(eventSystemPrefab).GetComponent<EventSystem>();
                 Object.DontDestroyOnLoad(_eventSystem.gameObject);
@@ -114,6 +126,89 @@ namespace MyFrameWork {
                 eventSystemPrefab = res;
                 CompleteOne();
             });
+        }
+
+        private void BindCanvasControls() {
+            foreach (var text in _uiCanvas.GetComponentsInChildren<TextMeshProUGUI>(true)) {
+                switch (text.name) {
+                    case "HeightVaule_Text": _heightText = text; break;
+                    case "MaxHeightVaule_Text": _maxHistoryHeightText = text; break;
+                    case "CoinsVaule_Text": _coinsText = text; break;
+                }
+            }
+
+            foreach (var image in _uiCanvas.GetComponentsInChildren<Image>(true))
+                if (image.name == "Fog") {
+                    _fog = image;
+                    break;
+                }
+
+            foreach (var button in _uiCanvas.GetComponentsInChildren<Button>(true))
+                if (button.name == "ShopShow_Btn") {
+                    button.onClick.AddListener(ShowShop);
+                    break;
+                }
+        }
+
+        public void RefreshGameHud() {
+            if (!_isInitialized) return;
+
+            if (_coinsText != null && GameManager.Instance != null)
+                _coinsText.text = GameManager.Instance.coins.ToString();
+
+            var player = PlayerController.Instance;
+            if (player == null || _heightText == null || _maxHistoryHeightText == null) return;
+
+            if (!_hasHeightBaseline) {
+                _idleHeight = player.transform.position.y;
+                _maxHistoryHeight = PlayerPrefs.GetFloat("MaxHistoryHeight", 0f);
+                _heightText.text = _maxHeight.ToString("F0");
+                _maxHistoryHeightText.text = _maxHistoryHeight.ToString("F0");
+                _historyHeightNoticed = _maxHistoryHeight < 0.1f;
+                _hasHeightBaseline = true;
+            }
+
+            var playerHeight = player.transform.position.y - _idleHeight;
+            if (playerHeight > _maxHeight) {
+                _maxHeight = playerHeight;
+                _heightText.text = _maxHeight.ToString("F0");
+            }
+
+            if (playerHeight <= _maxHistoryHeight) return;
+
+            _maxHistoryHeight = playerHeight;
+            _maxHistoryHeightText.text = _maxHistoryHeight.ToString("F0");
+            PlayerPrefs.SetFloat("MaxHistoryHeight", _maxHistoryHeight);
+            PlayerPrefs.Save();
+            if (_historyHeightNoticed) return;
+
+            ToastNotification.Show("你已打破历史记录，继续加油吧！", 2.5f, "Info");
+            _historyHeightNoticed = true;
+        }
+
+        public void ResetMaxHistoryHeight() {
+            _maxHistoryHeight = 0f;
+            _historyHeightNoticed = true;
+            if (_maxHistoryHeightText != null) _maxHistoryHeightText.text = "0";
+        }
+
+        public void SetFogAlpha(float alpha) {
+            if (_fog == null) return;
+            _fog.color = new Color(1f, 1f, 1f, Mathf.Clamp01(alpha));
+        }
+
+        public void ShowShop() {
+            if (GameManager.Instance == null) return;
+            GameManager.Instance.Pause(false);
+            AudioManager.Instance.PlayAudioClip(AudioConfig.OpenShop);
+            ShowPanel<ShopPanel>(E_UILayer.Top);
+        }
+
+        public void HideShop() {
+            if (GameManager.Instance == null) return;
+            GameManager.Instance.Resume(false);
+            AudioManager.Instance.PlayAudioClip(AudioConfig.CloseShop);
+            HidePanel<ShopPanel>();
         }
 
         /// <summary>

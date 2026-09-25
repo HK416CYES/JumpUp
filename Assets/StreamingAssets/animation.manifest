@@ -1,0 +1,34 @@
+ManifestFileVersion: 0
+CRC: 1985122303
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 3aeeb0f4bc063a6d3cd15d39a3076f89
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 33e7d3bfc4cea645191d16fd650062c3
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 3aeeb0f4bc063a6d3cd15d39a3076f89
+HashAppended: 0
+ClassTypes:
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 91
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/animation/Wizard/Idle.anim
+- Assets/ArtRes/animation/Wizard/LookUp.anim
+- Assets/ArtRes/animation/Wizard/Die.anim
+- Assets/ArtRes/animation/Wizard/Run.anim
+- Assets/ArtRes/animation/Wizard/Hurt.anim
+- Assets/ArtRes/animation/Coin/coin-animation_0.controller
+- Assets/ArtRes/animation/Wizard/Jump.anim
+- Assets/ArtRes/animation/Wizard/Attack.anim
+- Assets/ArtRes/animation/Wizard/Wizard Demo.controller
+- Assets/ArtRes/animation/Coin/Coin.anim
+Dependencies:
+- D:/Unity_Projects/JumpUp/AssetBundles/PC/image

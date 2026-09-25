@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 2054769228
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 35b5225ab592d7e9aa926afa0b453058
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 0314674c095a731c5b1e6f91323ca13d
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 35b5225ab592d7e9aa926afa0b453058
+HashAppended: 0
+ClassTypes:
+- Class: 62
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/material/Wall.physicsMaterial2D
+Dependencies: []

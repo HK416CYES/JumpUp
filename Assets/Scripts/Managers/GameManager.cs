@@ -12,9 +12,12 @@ public class GameManager : MonoBehaviour
     private bool resetPlayerPrefs = false; // 是否在编辑器中重置PlayerPrefs
     private void Awake()
     {
-        MyFrameWork.UIManager.Instance.EnsureInitialized();
         Instance = this;
         coins = 0;
+        MyFrameWork.UIManager.Instance.EnsureInitialized(() => {
+            if (PlayerPrefs.GetInt("NoticeNoAgain", 0) == 0)
+                MyFrameWork.UIManager.Instance.ShowPanel<NoticePanel>(E_UILayer.System);
+        });
 #if UNITY_EDITOR
         if (resetPlayerPrefs)
         {
@@ -26,6 +29,7 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         PauseUpdate();
+        MyFrameWork.UIManager.Instance.RefreshGameHud();
     }
 
     /// <summary>
@@ -77,7 +81,7 @@ public class GameManager : MonoBehaviour
     public void PlayerPrefsReset_Editor()
     {
         PlayerPrefs.DeleteAll(); // 删除所有PlayerPrefs数据
-        UIManager.Instance.maxHistoryHeight = 0;
+        MyFrameWork.UIManager.Instance.ResetMaxHistoryHeight();
         PlayerPrefs.Save(); // 保存更改
     }
 

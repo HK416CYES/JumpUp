@@ -1,4 +1,5 @@
 using UnityEngine.UI;
+using UnityEngine;
 
 public class NoticePanel : BasePanel
 {
@@ -9,7 +10,10 @@ public class NoticePanel : BasePanel
         base.Awake();
         _noAgainToggle = GetControl<Toggle>("Toggle_NoAgain");
         if (_noAgainToggle != null)
-            _noAgainToggle.onValueChanged.AddListener(global::UIManager.Instance.Toggle_SaveState);
+            _noAgainToggle.onValueChanged.AddListener(isOn => {
+                PlayerPrefs.SetInt("NoticeNoAgain", isOn ? 1 : 0);
+                PlayerPrefs.Save();
+            });
     }
 
     public override void ShowMe() { }
@@ -18,6 +22,6 @@ public class NoticePanel : BasePanel
 
     protected override void ClickBtn(string btnName)
     {
-        if (btnName == "Btn_Confirm") global::UIManager.Instance.Btn_HideNoticePanel();
+        if (btnName == "Btn_Confirm") MyFrameWork.UIManager.Instance.HidePanel<NoticePanel>();
     }
 }

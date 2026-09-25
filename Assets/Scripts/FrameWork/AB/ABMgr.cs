@@ -87,7 +87,7 @@ public class ABMgr : SingletonMonoAutoBase<ABMgr> {
     #region LoadAsync
 
     public void LoadResAsync(string abName, string resName, UnityAction<Object> callBack, bool isSync = false) {
-        StartCoroutine(ReallyLoadResAsync(abName, resName, callBack));
+        StartCoroutine(ReallyLoadResAsync(abName, resName, callBack, isSync));
     }
 
     private IEnumerator ReallyLoadResAsync(string abName, string resName, UnityAction<Object> callBack,

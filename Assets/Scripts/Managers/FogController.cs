@@ -48,16 +48,19 @@ public class FogController : MonoBehaviour
     /// </summary>
     private void FogImgUpdate()
     {
-        float playerPosY = PlayerController.Instance.transform.position.y;
+        var player = PlayerController.Instance;
+        if (player == null) return;
+
+        float playerPosY = player.transform.position.y;
         if (Mathf.Abs(playerPosY - transform.position.y) > 17)
         {
             //玩家与Fog的Y轴距离大于17时，隐藏Fog
-            UIManager.Instance.fog.color = new Color(1, 1, 1, 0);
+            MyFrameWork.UIManager.Instance.SetFogAlpha(0f);
         }
         else
         {
             float alpha = 1 - Mathf.Abs(playerPosY - transform.position.y) / 17;
-            UIManager.Instance.fog.color = new Color(1, 1, 1, alpha);
+            MyFrameWork.UIManager.Instance.SetFogAlpha(alpha);
         }
     }
 

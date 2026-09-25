@@ -4,8 +4,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[System.Obsolete("此场景 UIManager 已迁移至 MyFrameWork.UIManager 与各 UI 面板，请勿再挂载或调用。")]
 public class UIManager : MonoBehaviour
 {
+#if false // 旧场景 UI 逻辑已迁移至 MyFrameWork.UIManager 和各面板类。
     public static UIManager Instance { get; set; }
 
     public TextMeshProUGUI heightText;//�����߸߶�
@@ -130,4 +132,5 @@ public class UIManager : MonoBehaviour
         PlayerPrefs.SetInt("NoticeNoAgain", isOn ? 1 : 0);
         PlayerPrefs.Save();
     }
+#endif
 }

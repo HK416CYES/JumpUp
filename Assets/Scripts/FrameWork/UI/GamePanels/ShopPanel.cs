@@ -25,6 +25,6 @@ public class ShopPanel : BasePanel
 
     protected override void ClickBtn(string btnName)
     {
-        if (btnName == "HideShop_Btn") global::UIManager.Instance.Btn_HideShop();
+        if (btnName == "HideShop_Btn") MyFrameWork.UIManager.Instance.HideShop();
     }
 }

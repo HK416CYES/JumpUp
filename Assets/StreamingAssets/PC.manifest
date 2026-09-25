@@ -1,0 +1,32 @@
+ManifestFileVersion: 0
+CRC: 2130735598
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: image
+      Dependencies: {}
+    Info_1:
+      Name: animation
+      Dependencies:
+        Dependency_0: image
+    Info_2:
+      Name: ui
+      Dependencies:
+        Dependency_0: image
+        Dependency_1: font
+    Info_3:
+      Name: audio
+      Dependencies: {}
+    Info_4:
+      Name: prefab
+      Dependencies:
+        Dependency_0: image
+        Dependency_1: animation
+        Dependency_2: font
+        Dependency_3: material
+    Info_5:
+      Name: font
+      Dependencies: {}
+    Info_6:
+      Name: material
+      Dependencies: {}
