@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class AssetBundleBuildMenu
 {
-    private const string OutputPath = "Assets/StreamingAssets/PC";
+    private const string OutputPath = "Assets/StreamingAssets";
 
     [MenuItem("Tools/JumpUp/Build AssetBundles (Windows)")]
     public static void BuildWindowsAssetBundles()

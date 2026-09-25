@@ -8,7 +8,8 @@ public class ABMgr : SingletonMonoAutoBase<ABMgr> {
     private readonly Dictionary<string, AssetBundle> _abDic = new();
     private AssetBundle _mainBundle = null;
     private AssetBundleManifest _mainManifest = null;
-    private readonly string _pathUrl = Application.streamingAssetsPath + '/' + MainAbName + '/';
+    // 当前构建工具将主包及各资源包直接输出到 StreamingAssets 根目录。
+    private readonly string _pathUrl = Application.streamingAssetsPath + '/';
 
     private static string MainAbName {
         get {
