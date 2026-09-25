@@ -13,16 +13,16 @@ public class DieTrigger : MonoBehaviour
     }
 
     /// <summary>
-    /// Íæ¼ÒËÀÍö¼ì²â
+    /// ç©å®¶æ­»äº¡æ£€æµ‹
     /// </summary>
     /// <param name="collision"></param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            Debug.Log("Íæ¼ÒËÀÍö");
-            UIManager.Instance.DeadPanel.SetActive(true); // ÏÔÊ¾ËÀÍöÃæ°å
-            GameManager.Instance.Pause(); // ÔİÍ£ÓÎÏ·
+            Debug.Log("ç©å®¶æ­»äº¡");
+            MyFrameWork.UIManager.Instance.ShowPanel<DeadPanel>(E_UILayer.Top); // æ˜¾ç¤ºæ­»äº¡é¢æ¿
+            GameManager.Instance.Pause(); // æš‚åœæ¸¸æˆ
         }
     }
 }

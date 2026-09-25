@@ -5,72 +5,94 @@ using UnityEngine;
 
 public class ScreenManager : MonoBehaviour
 {
-    [Header("UI °ó¶¨")]
-    public TMP_Dropdown resolutionDropdown;  // ·Ö±æÂÊÏÂÀ­²Ëµ¥
-    public TMP_Dropdown screenModeDropdown; // ÆÁÄ»Ä£Ê½ÏÂÀ­²Ëµ¥
-    public GameObject BlackMask; // ºÚÉ«ÕÚÕÖ£¬´°¿ÚÈ«ÆÁÊ±µ²×¡·Ö±æÂÊÏÂÀ­²Ëµ¥
+    [Header("UI ç»‘å®š")]
+    public TMP_Dropdown resolutionDropdown;  // åˆ†è¾¨ç‡ä¸‹æ‹‰èœå•
+    public TMP_Dropdown screenModeDropdown; // å±å¹•æ¨¡å¼ä¸‹æ‹‰èœå•
+    public GameObject BlackMask; // é»‘è‰²é®ç½©ï¼Œçª—å£å…¨å±æ—¶æŒ¡ä½åˆ†è¾¨ç‡ä¸‹æ‹‰èœå•
 
     
-    private Resolution[] _supportedResolutions; // ¿ÉÓÃµÄµÄ·Ö±æÂÊÁĞ±í
+    private Resolution[] _supportedResolutions; // å¯ç”¨çš„çš„åˆ†è¾¨ç‡åˆ—è¡¨
     private readonly FullScreenMode[] _supportedScreenModes = new FullScreenMode[]{
         FullScreenMode.ExclusiveFullScreen,
         FullScreenMode.FullScreenWindow,
         FullScreenMode.Windowed
-    };//¿ÉÓÃµÄÆÁÄ»Ä£Ê½ÁĞ±í
+    };//å¯ç”¨çš„å±å¹•æ¨¡å¼åˆ—è¡¨
+
+    private void Awake()
+    {
+        if (resolutionDropdown == null || screenModeDropdown == null)
+        {
+            foreach (var dropdown in GetComponentsInChildren<TMP_Dropdown>(true))
+            {
+                if (dropdown.name == "Resolution_Dropdown") resolutionDropdown = dropdown;
+                else if (dropdown.name == "ScreenMode_Dropdown") screenModeDropdown = dropdown;
+            }
+        }
+
+        if (BlackMask == null)
+        {
+            foreach (var childTransform in GetComponentsInChildren<Transform>(true))
+                if (childTransform.name == "BlackMask")
+                {
+                    BlackMask = childTransform.gameObject;
+                    break;
+                }
+        }
+    }
 
     void Start()
     {
-        // ³õÊ¼»¯Éè±¸Ö§³ÖµÄÆÁÄ»ÉèÖÃ
+        // åˆå§‹åŒ–è®¾å¤‡æ”¯æŒçš„å±å¹•è®¾ç½®
         InitializeOptions();
-        // ¼ÓÔØÍæ¼Ò±£´æµÄÉèÖÃ
+        // åŠ è½½ç©å®¶ä¿å­˜çš„è®¾ç½®
         LoadPlayerSettings();
     }
 
     /// <summary>
-    /// »ñÈ¡²¢Ìî³ä·Ö±æÂÊÓëÆÁÄ»Ä£Ê½Ñ¡Ïî
+    /// è·å–å¹¶å¡«å……åˆ†è¾¨ç‡ä¸å±å¹•æ¨¡å¼é€‰é¡¹
     /// </summary>
     private void InitializeOptions()
     {
-        #region ÆÁÄ»Ä£Ê½Ñ¡ÏîÉú³É
-        screenModeDropdown.options.Clear();// Çå³ıÆÁÄ»Ä£Ê½ÏÖÓĞÑ¡Ïî
+        #region å±å¹•æ¨¡å¼é€‰é¡¹ç”Ÿæˆ
+        screenModeDropdown.options.Clear();// æ¸…é™¤å±å¹•æ¨¡å¼ç°æœ‰é€‰é¡¹
         List<string> screenMode_Options = new List<string>
         {
-            "È«ÆÁ£¨ÖØÆô£©",
-            "´°¿ÚÈ«ÆÁ",
-            "´°¿ÚÄ£Ê½"
-        };// ÆÁÄ»Ä£Ê½Ñ¡ÏîÁĞ±í
+            "å…¨å±ï¼ˆé‡å¯ï¼‰",
+            "çª—å£å…¨å±",
+            "çª—å£æ¨¡å¼"
+        };// å±å¹•æ¨¡å¼é€‰é¡¹åˆ—è¡¨
         screenModeDropdown.AddOptions(screenMode_Options);
-        FullScreenMode currentScreenMode = Screen.fullScreenMode; // »ñÈ¡µ±Ç°ÆÁÄ»Ä£Ê½
+        FullScreenMode currentScreenMode = Screen.fullScreenMode; // è·å–å½“å‰å±å¹•æ¨¡å¼
         foreach (var mode in _supportedScreenModes)
         {
             if (mode == currentScreenMode)
             {
-                screenModeDropdown.value = (int)mode; // ÉèÖÃµ±Ç°ÆÁÄ»Ä£Ê½Ë÷Òı
+                screenModeDropdown.value = (int)mode; // è®¾ç½®å½“å‰å±å¹•æ¨¡å¼ç´¢å¼•
             }
         }
         screenModeDropdown.RefreshShownValue();
         #endregion
 
-        #region ·Ö±æÂÊÑ¡ÏîÉú³É
-        resolutionDropdown.options.Clear();// Çå³ı·Ö±æÂÊÏÖÓĞÑ¡Ïî
-        _supportedResolutions = Screen.resolutions;// »ñÈ¡Éè±¸Ö§³ÖµÄËùÓĞ·Ö±æÂÊ
-        List<string> resolution_Options = new List<string>();//·Ö±æÂÊÑ¡ÏîÁĞ±í
+        #region åˆ†è¾¨ç‡é€‰é¡¹ç”Ÿæˆ
+        resolutionDropdown.options.Clear();// æ¸…é™¤åˆ†è¾¨ç‡ç°æœ‰é€‰é¡¹
+        _supportedResolutions = Screen.resolutions;// è·å–è®¾å¤‡æ”¯æŒçš„æ‰€æœ‰åˆ†è¾¨ç‡
+        List<string> resolution_Options = new List<string>();//åˆ†è¾¨ç‡é€‰é¡¹åˆ—è¡¨
         int currentIndex = 0;
 
-        // ±éÀúËùÓĞ·Ö±æÂÊ²¢Éú³É·Ö±æÂÊÑ¡ÏîÓëµ±Ç°·Ö±æÂÊµÄË÷Òı
+        // éå†æ‰€æœ‰åˆ†è¾¨ç‡å¹¶ç”Ÿæˆåˆ†è¾¨ç‡é€‰é¡¹ä¸å½“å‰åˆ†è¾¨ç‡çš„ç´¢å¼•
         for (int i = 0; i < _supportedResolutions.Length; i++)
         {
-            string option = $"{_supportedResolutions[i].width}¡Á{_supportedResolutions[i].height}";
-            if (resolution_Options.Count != 0)//options²»Îª¿Õ
+            string option = $"{_supportedResolutions[i].width}Ã—{_supportedResolutions[i].height}";
+            if (resolution_Options.Count != 0)//optionsä¸ä¸ºç©º
             {
                 if (resolution_Options[resolution_Options.Count - 1] == option)
                 {
-                    continue; // Èç¹ûµ±Ç°·Ö±æÂÊÓëÉÏÒ»¸öÑ¡ÏîÏàÍ¬£¬ÔòÌø¹ı
+                    continue; // å¦‚æœå½“å‰åˆ†è¾¨ç‡ä¸ä¸Šä¸€ä¸ªé€‰é¡¹ç›¸åŒï¼Œåˆ™è·³è¿‡
                 }
             }
             resolution_Options.Add(option);
             
-            // ±ê¼Çµ±Ç°·Ö±æÂÊ
+            // æ ‡è®°å½“å‰åˆ†è¾¨ç‡
             if (_supportedResolutions[i].width == Screen.currentResolution.width &&
                 _supportedResolutions[i].height == Screen.currentResolution.height)
             {
@@ -80,12 +102,12 @@ public class ScreenManager : MonoBehaviour
 
         resolutionDropdown.AddOptions(resolution_Options);
         resolutionDropdown.value = currentIndex;
-        resolutionDropdown.RefreshShownValue();// Ë¢ĞÂÏÂÀ­²Ëµ¥ÏÔÊ¾
+        resolutionDropdown.RefreshShownValue();// åˆ·æ–°ä¸‹æ‹‰èœå•æ˜¾ç¤º
         #endregion
     }
 
     /// <summary>
-    /// °´Å¥µã»÷ÊÂ¼ş£ºÓ¦ÓÃ·Ö±æÂÊÉèÖÃ
+    /// æŒ‰é’®ç‚¹å‡»äº‹ä»¶ï¼šåº”ç”¨åˆ†è¾¨ç‡è®¾ç½®
     /// </summary>
     public void Btn_Apply()
     {
@@ -94,24 +116,24 @@ public class ScreenManager : MonoBehaviour
         int selectedModeIndex = screenModeDropdown.value;
         FullScreenMode mode = _supportedScreenModes[selectedModeIndex];
 
-        // ´°¿ÚÈ«ÆÁÄ£Ê½Ç¿ÖÆÊ¹ÓÃ×ÀÃæ·Ö±æÂÊ
+        // çª—å£å…¨å±æ¨¡å¼å¼ºåˆ¶ä½¿ç”¨æ¡Œé¢åˆ†è¾¨ç‡
         if (mode == FullScreenMode.FullScreenWindow)
         {
-            res = Screen.currentResolution; // ºöÂÔÓÃ»§ÉèÖÃ£¬Ö±½ÓÊ¹ÓÃ×ÀÃæ·Ö±æÂÊ
+            res = Screen.currentResolution; // å¿½ç•¥ç”¨æˆ·è®¾ç½®ï¼Œç›´æ¥ä½¿ç”¨æ¡Œé¢åˆ†è¾¨ç‡
         }
 
         if (mode == FullScreenMode.ExclusiveFullScreen)
         {
-            // ±£´æÉèÖÃ
+            // ä¿å­˜è®¾ç½®
             SavePlayerSettings(Screen.width, Screen.height, selectedModeIndex);
             GameManager.Instance.Btn_QuitGame();
             return;
         }
 
-        // ¹Ø¼üAPIµ÷ÓÃ
+        // å…³é”®APIè°ƒç”¨
         Screen.SetResolution(res.width, res.height, mode);
 
-        // ±£´æÉèÖÃ
+        // ä¿å­˜è®¾ç½®
         SavePlayerSettings(Screen.width, Screen.height, selectedModeIndex);
     }
 
@@ -119,21 +141,21 @@ public class ScreenManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("ScreenWidth", Screen.currentResolution.width);
         PlayerPrefs.SetInt("ScreenHeight", Screen.currentResolution.height);
-        PlayerPrefs.SetInt("ScreenMode", 1); // ÖØÖÃÎª´°¿ÚÄ£Ê½
+        PlayerPrefs.SetInt("ScreenMode", 1); // é‡ç½®ä¸ºçª—å£æ¨¡å¼
         PlayerPrefs.Save();
         InitializeOptions();
         LoadPlayerSettings();
     }
 
     /// <summary>
-    /// ÆÁÄ»Ä£Ê½ÏÂÀ­²Ëµ¥±ä¸üÊÂ¼ş
+    /// å±å¹•æ¨¡å¼ä¸‹æ‹‰èœå•å˜æ›´äº‹ä»¶
     /// </summary>
     public void DropDown_ScreenModeChange()
     {
-        if (screenModeDropdown.value == 1)//ÉèÖÃÎª´°¿ÚÈ«ÆÁÊ±
+        if (screenModeDropdown.value == 1)//è®¾ç½®ä¸ºçª—å£å…¨å±æ—¶
         {
-            BlackMask.SetActive(true); // ÏÔÊ¾ºÚÉ«ÕÚÕÖ£¬µ²×¡·Ö±æÂÊÏÂÀ­²Ëµ¥
-            resolutionDropdown.enabled = false; // ½ûÓÃ·Ö±æÂÊÏÂÀ­²Ëµ¥
+            BlackMask.SetActive(true); // æ˜¾ç¤ºé»‘è‰²é®ç½©ï¼ŒæŒ¡ä½åˆ†è¾¨ç‡ä¸‹æ‹‰èœå•
+            resolutionDropdown.enabled = false; // ç¦ç”¨åˆ†è¾¨ç‡ä¸‹æ‹‰èœå•
         }
         else
         {
@@ -142,7 +164,7 @@ public class ScreenManager : MonoBehaviour
         }
     }
 
-    // ±£´æÉèÖÃµ½PlayerPrefs
+    // ä¿å­˜è®¾ç½®åˆ°PlayerPrefs
     private void SavePlayerSettings(int width, int height, int selectedModeIndex)
     {
         PlayerPrefs.SetInt("ScreenWidth", width);
@@ -151,10 +173,10 @@ public class ScreenManager : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    // ¼ÓÔØÍæ¼ÒÉèÖÃ
+    // åŠ è½½ç©å®¶è®¾ç½®
     private void LoadPlayerSettings()
     {
-        // ¼ì²éÊÇ·ñ´æÔÚ±£´æµÄÉèÖÃ
+        // æ£€æŸ¥æ˜¯å¦å­˜åœ¨ä¿å­˜çš„è®¾ç½®
         if (!PlayerPrefs.HasKey("ScreenWidth")) return;
         if (!PlayerPrefs.HasKey("ScreenHeight")) return;
         if (!PlayerPrefs.HasKey("ScreenMode")) return;
@@ -163,7 +185,7 @@ public class ScreenManager : MonoBehaviour
         int height = PlayerPrefs.GetInt("ScreenHeight");
         int screenModeIndex = PlayerPrefs.GetInt("ScreenMode");
 
-        // Ó¦ÓÃÉèÖÃ
+        // åº”ç”¨è®¾ç½®
         Screen.SetResolution(width, height, _supportedScreenModes[screenModeIndex]);
         screenModeDropdown.value = screenModeIndex;
     }

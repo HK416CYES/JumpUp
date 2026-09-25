@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class FogController : MonoBehaviour
 {
-    //Èı¸öÓÃÓÚÑ­»·µÄFogÎïÌå
+    //ä¸‰ä¸ªç”¨äºå¾ªç¯çš„Fogç‰©ä½“
     public GameObject Fog1;
     public GameObject Fog2;
     public GameObject Fog3;
-    public bool isGoRight = true; // ÊÇ·ñÏòÓÒÒÆ¶¯
-    public float MoveSpeed = 20; // ÒÆ¶¯ËÙ¶È
-    public bool isCrossed = false;//Íæ¼ÒÊÇ·ñÒÑ¾­Í¨¹ıÁËFogs
+    public bool isGoRight = true; // æ˜¯å¦å‘å³ç§»åŠ¨
+    public float MoveSpeed = 20; // ç§»åŠ¨é€Ÿåº¦
+    public bool isCrossed = false;//ç©å®¶æ˜¯å¦å·²ç»é€šè¿‡äº†Fogs
 
     // Update is called once per frame
     void Update()
@@ -22,36 +22,36 @@ public class FogController : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ì²âÍæ¼ÒÊÇ·ñÍ¨¹ıÁËFogsÇøÓò
+    /// æ£€æµ‹ç©å®¶æ˜¯å¦é€šè¿‡äº†FogsåŒºåŸŸ
     /// </summary>
     private void CrossedUpdate()
     {
         Vector3 playerPos = PlayerController.Instance.transform.position;
         if (playerPos.y - transform.position.y > 25)
         {
-            isCrossed = true;//Íæ¼ÒÍ¨¹ıÁËFogÇøÓò
+            isCrossed = true;//ç©å®¶é€šè¿‡äº†FogåŒºåŸŸ
         }
         else
         {
-            isCrossed = false;//Íæ¼ÒÃ»ÓĞÍ¨¹ıFogÇøÓò
+            isCrossed = false;//ç©å®¶æ²¡æœ‰é€šè¿‡FogåŒºåŸŸ
         }
         if (isCrossed)
         {
-            //Èç¹ûÍæ¼ÒÍ¨¹ıÁËFogÇøÓò,Ôò½«FogÇøÓòÏòÉÏÒÆ¶¯Ò»¸öËæ»ú¸ß¶È
+            //å¦‚æœç©å®¶é€šè¿‡äº†FogåŒºåŸŸ,åˆ™å°†FogåŒºåŸŸå‘ä¸Šç§»åŠ¨ä¸€ä¸ªéšæœºé«˜åº¦
             float addRamY = Random.Range(70, 200);
             transform.position = playerPos + new Vector3(0, addRamY, 0);
         }
     }
 
     /// <summary>
-    /// ¸üĞÂFogUIµÄÍ¸Ã÷¶È
+    /// æ›´æ–°FogUIçš„é€æ˜åº¦
     /// </summary>
     private void FogImgUpdate()
     {
         float playerPosY = PlayerController.Instance.transform.position.y;
         if (Mathf.Abs(playerPosY - transform.position.y) > 17)
         {
-            //Íæ¼ÒÓëFogµÄYÖá¾àÀë´óÓÚ17Ê±£¬Òş²ØFog
+            //ç©å®¶ä¸Fogçš„Yè½´è·ç¦»å¤§äº17æ—¶ï¼Œéšè—Fog
             UIManager.Instance.fog.color = new Color(1, 1, 1, 0);
         }
         else
@@ -62,9 +62,9 @@ public class FogController : MonoBehaviour
     }
 
     /// <summary>
-    /// ÒÆ¶¯Fog
+    /// ç§»åŠ¨Fog
     /// </summary>
-    /// <param name="isRight">ÊÇ·ñÏòÓÒÒÆ¶¯£¬·ñÔòÏò×ó</param>
+    /// <param name="isRight">æ˜¯å¦å‘å³ç§»åŠ¨ï¼Œå¦åˆ™å‘å·¦</param>
     private void FogGoUpdate()
     {
         float addX = isGoRight ? MoveSpeed * Time.deltaTime : MoveSpeed * Time.deltaTime;
@@ -74,7 +74,7 @@ public class FogController : MonoBehaviour
     }
 
     /// <summary>
-    /// µ±Fog1¡¢Fog2¡¢Fog3ÖĞµÄÈÎÒâÒ»¸ö³¬³öÆÁÄ»ºó£¬ÖØÖÃÆäÎ»ÖÃ
+    /// å½“Fog1ã€Fog2ã€Fog3ä¸­çš„ä»»æ„ä¸€ä¸ªè¶…å‡ºå±å¹•åï¼Œé‡ç½®å…¶ä½ç½®
     /// </summary>
     private void RespawnFogUpdate()
     {
@@ -93,7 +93,7 @@ public class FogController : MonoBehaviour
     }
 
     /// <summary>
-    /// ·µ»ØFogÏòÓÒÒÆ¶¯Ê±Ó¦¸ÃÉú³ÉµÄÎ»ÖÃ
+    /// è¿”å›Fogå‘å³ç§»åŠ¨æ—¶åº”è¯¥ç”Ÿæˆçš„ä½ç½®
     /// </summary>
     /// <returns></returns>
     private Vector3 RespawnPos(bool isRight)

@@ -44,24 +44,79 @@ namespace MyFrameWork {
 
         private Transform _bottomLayer, _midLayer, _topLayer, _systemLayer;
         private Dictionary<string, PanelInfoBase> _panelDic = new();
+        private readonly List<UnityAction> _initializeCallbacks = new();
+        private bool _isInitializing;
+        private bool _isInitialized;
 
-        private UIManager() {
-            _uiCamera = Object.Instantiate(ResMgr.Instance.Load<GameObject>("UI/UICamera")).GetComponent<Camera>();
-            Object.DontDestroyOnLoad(_uiCamera);
-            Camera.main.GetUniversalAdditionalCameraData().cameraStack.Add(_uiCamera);
+        private UIManager() { }
 
-            _uiCanvas = Object.Instantiate(ResMgr.Instance.Load<GameObject>("UI/Canvas")).GetComponent<Canvas>();
-            _uiCanvas.worldCamera = _uiCamera;
-            Object.DontDestroyOnLoad(_uiCanvas);
+        /// <summary>
+        /// 从 ui 包创建唯一的 UI 根节点。编辑器非 AB 调试模式会直接读取 ArtRes。
+        /// </summary>
+        public void EnsureInitialized(UnityAction callback = null) {
+            if (_isInitialized) {
+                callback?.Invoke();
+                return;
+            }
 
-            _bottomLayer = _uiCanvas.transform.Find("Bottom");
-            _midLayer = _uiCanvas.transform.Find("Mid");
-            _topLayer = _uiCanvas.transform.Find("Top");
-            _systemLayer = _uiCanvas.transform.Find("System");
+            if (callback != null) _initializeCallbacks.Add(callback);
+            if (_isInitializing) return;
+            _isInitializing = true;
 
-            _eventSystem = Object.Instantiate(ResMgr.Instance.Load<GameObject>("UI/EventSystem"))
-                .GetComponent<EventSystem>();
-            Object.DontDestroyOnLoad(_eventSystem);
+            GameObject cameraPrefab = null;
+            GameObject canvasPrefab = null;
+            GameObject eventSystemPrefab = null;
+            var pendingCount = 3;
+
+            void CompleteOne() {
+                pendingCount--;
+                if (pendingCount > 0) return;
+
+                if (cameraPrefab == null || canvasPrefab == null || eventSystemPrefab == null) {
+                    Debug.LogError("UI 根节点加载失败，请检查 ui 包及 ArtRes/ui 资源。");
+                    _isInitializing = false;
+                    _initializeCallbacks.Clear();
+                    return;
+                }
+
+                _uiCamera = Object.Instantiate(cameraPrefab).GetComponent<Camera>();
+                Object.DontDestroyOnLoad(_uiCamera.gameObject);
+                var mainCamera = Camera.main;
+                if (mainCamera != null) {
+                    var data = mainCamera.GetUniversalAdditionalCameraData();
+                    if (data != null && !data.cameraStack.Contains(_uiCamera)) data.cameraStack.Add(_uiCamera);
+                }
+
+                _uiCanvas = Object.Instantiate(canvasPrefab).GetComponent<Canvas>();
+                _uiCanvas.worldCamera = _uiCamera;
+                Object.DontDestroyOnLoad(_uiCanvas.gameObject);
+                _bottomLayer = _uiCanvas.transform.Find("Bottom");
+                _midLayer = _uiCanvas.transform.Find("Mid");
+                _topLayer = _uiCanvas.transform.Find("Top");
+                _systemLayer = _uiCanvas.transform.Find("System");
+
+                _eventSystem = Object.Instantiate(eventSystemPrefab).GetComponent<EventSystem>();
+                Object.DontDestroyOnLoad(_eventSystem.gameObject);
+
+                _isInitialized = true;
+                _isInitializing = false;
+                var callbacks = _initializeCallbacks.ToArray();
+                _initializeCallbacks.Clear();
+                foreach (var readyCallback in callbacks) readyCallback?.Invoke();
+            }
+
+            ABResMgr.Instance.LoadResAsync<GameObject>("ui", "UICamera", res => {
+                cameraPrefab = res;
+                CompleteOne();
+            });
+            ABResMgr.Instance.LoadResAsync<GameObject>("ui", "Canvas", res => {
+                canvasPrefab = res;
+                CompleteOne();
+            });
+            ABResMgr.Instance.LoadResAsync<GameObject>("ui", "EventSystem", res => {
+                eventSystemPrefab = res;
+                CompleteOne();
+            });
         }
 
         /// <summary>
@@ -69,6 +124,7 @@ namespace MyFrameWork {
         /// </summary>
         /// <param name="layer">层级枚举</param>
         public Transform GetLayerFather(E_UILayer layer) {
+            if (!_isInitialized) return null;
             return layer switch {
                 E_UILayer.Bottom => _bottomLayer,
                 E_UILayer.Mid => _midLayer,
@@ -87,6 +143,11 @@ namespace MyFrameWork {
         /// <typeparam name="T">面板类型</typeparam>
         public void ShowPanel<T>(E_UILayer layer = E_UILayer.Mid, UnityAction<T> callback = null, bool isSync = false)
             where T : BasePanel {
+            if (!_isInitialized) {
+                EnsureInitialized(() => ShowPanel(layer, callback, isSync));
+                return;
+            }
+
             var panelName = typeof(T).Name;
             if (_panelDic.ContainsKey(panelName)) {
                 if (_panelDic[panelName] is PanelInfo<T> panelInfo) {

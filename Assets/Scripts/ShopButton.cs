@@ -7,11 +7,11 @@ using UnityEngine.UI;
 public class ShopButton : MonoBehaviour
 {
     private Button button;
-    public int costValue;//°´Å¥ĞèÒªµÄ½ğ±ÒÊıÁ¿
-    public GameObject btnMask;//°´Å¥ºÚÉ«ÕÚÕÖ
-    public GameObject btnIsBuied;//°´Å¥ÒÑ¹ºÂòÌáÊ¾
-    public TextMeshProUGUI cost;//ĞèÒªµÄ½ğ±ÒÊıÁ¿
-    public bool isSkillEnabled = false;// ¼¼ÄÜÊÇ·ñÒÑÆôÓÃ
+    public int costValue;//æŒ‰é’®éœ€è¦çš„é‡‘å¸æ•°é‡
+    public GameObject btnMask;//æŒ‰é’®é»‘è‰²é®ç½©
+    public GameObject btnIsBuied;//æŒ‰é’®å·²è´­ä¹°æç¤º
+    public TextMeshProUGUI cost;//éœ€è¦çš„é‡‘å¸æ•°é‡
+    public bool isSkillEnabled = false;// æŠ€èƒ½æ˜¯å¦å·²å¯ç”¨
 
     // Start is called before the first frame update
     void Start()
@@ -23,65 +23,65 @@ public class ShopButton : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        cost.text = costValue.ToString(); // ¸üĞÂ°´Å¥ÉÏµÄ½ğ±ÒÊıÁ¿ÎÄ±¾
+        cost.text = costValue.ToString(); // æ›´æ–°æŒ‰é’®ä¸Šçš„é‡‘å¸æ•°é‡æ–‡æœ¬
 
         BtnStateUpdate();
     }
 
     /// <summary>
-    /// °´Å¥×´Ì¬¸üĞÂ·½·¨
+    /// æŒ‰é’®çŠ¶æ€æ›´æ–°æ–¹æ³•
     /// </summary>
     private void BtnStateUpdate()
     {
         if (isSkillEnabled)
         {
-            btnIsBuied.SetActive(true); // ÏÔÊ¾ÎªÒÑ¹ºÂò×´Ì¬
-            button.enabled = false; // ½ûÓÃ°´Å¥
+            btnIsBuied.SetActive(true); // æ˜¾ç¤ºä¸ºå·²è´­ä¹°çŠ¶æ€
+            button.enabled = false; // ç¦ç”¨æŒ‰é’®
             return;
         }
         if (GameManager.Instance.coins >= costValue)
         {
-            //Íæ¼Ò³ÖÓĞ½ğ±Ò´óÓÚ±¾°´Å¥ËùĞè£¬²¢ÇÒ¼¼ÄÜÎ´ÆôÓÃ
-            btnMask.SetActive(false);// Òş²ØÕÚÕÖ
-            button.enabled = true; // ÆôÓÃ°´Å¥
+            //ç©å®¶æŒæœ‰é‡‘å¸å¤§äºæœ¬æŒ‰é’®æ‰€éœ€ï¼Œå¹¶ä¸”æŠ€èƒ½æœªå¯ç”¨
+            btnMask.SetActive(false);// éšè—é®ç½©
+            button.enabled = true; // å¯ç”¨æŒ‰é’®
         }
         else
         {
-            btnMask.SetActive(true); // ÏÔÊ¾ÕÚÕÖ
-            button.enabled = false; // ½ûÓÃ°´Å¥
+            btnMask.SetActive(true); // æ˜¾ç¤ºé®ç½©
+            button.enabled = false; // ç¦ç”¨æŒ‰é’®
         }
     }
 
     /// <summary>
-    /// °´Å¥×¢²áÊÂ¼ş:¶ş¶ÎÌø
+    /// æŒ‰é’®æ³¨å†Œäº‹ä»¶:äºŒæ®µè·³
     /// </summary>
     public void Btn_Skill_DoubleJump()
     {
         isSkillEnabled = true;
-        GameManager.Instance.AddCoin(-costValue); // ¿Û³ı½ğ±Ò
-        AudioManager.Instance.PlayAudioClip(AudioConfig.BuyOrSell); // ²¥·Å¹ºÂòÒôĞ§
-        PlayerController.Instance.isDoubleJumpEnabled = true; // ÆôÓÃ¶ş¶ÎÌø¼¼ÄÜ
+        GameManager.Instance.AddCoin(-costValue); // æ‰£é™¤é‡‘å¸
+        AudioManager.Instance.PlayAudioClip(AudioConfig.BuyOrSell); // æ’­æ”¾è´­ä¹°éŸ³æ•ˆ
+        PlayerController.Instance.isDoubleJumpEnabled = true; // å¯ç”¨äºŒæ®µè·³æŠ€èƒ½
     }
 
     /// <summary>
-    /// °´Å¥×¢²áÊÂ¼ş:³¬¼¶Ìø
+    /// æŒ‰é’®æ³¨å†Œäº‹ä»¶:è¶…çº§è·³
     /// </summary>
     public void Btn_Skill_SuperJump(float vaule)
     {
         isSkillEnabled = true;
-        GameManager.Instance.AddCoin(-costValue); // ¿Û³ı½ğ±Ò
-        AudioManager.Instance.PlayAudioClip(AudioConfig.BuyOrSell); // ²¥·Å¹ºÂòÒôĞ§
-        PlayerController.Instance.jumpForce *= vaule; // Ôö¼ÓÌøÔ¾Á¦
+        GameManager.Instance.AddCoin(-costValue); // æ‰£é™¤é‡‘å¸
+        AudioManager.Instance.PlayAudioClip(AudioConfig.BuyOrSell); // æ’­æ”¾è´­ä¹°éŸ³æ•ˆ
+        PlayerController.Instance.jumpForce *= vaule; // å¢åŠ è·³è·ƒåŠ›
     }
 
     /// <summary>
-    /// °´Å¥×¢²áÊÂ¼ş:Ë«±¶½ğ±Ò
+    /// æŒ‰é’®æ³¨å†Œäº‹ä»¶:åŒå€é‡‘å¸
     /// </summary>
     public void Btn_Skill_DoubleCoin()
     {
-        isSkillEnabled = true; // ±ê¼Ç¼¼ÄÜÒÑÆôÓÃ
-        GameManager.Instance.AddCoin(-costValue); // ¿Û³ı½ğ±Ò
-        AudioManager.Instance.PlayAudioClip(AudioConfig.BuyOrSell); // ²¥·Å¹ºÂòÒôĞ§
-        GameManager.Instance.isDoubleCoinEnabled = true; // ÆôÓÃË«±¶½ğ±Ò¼¼ÄÜ
+        isSkillEnabled = true; // æ ‡è®°æŠ€èƒ½å·²å¯ç”¨
+        GameManager.Instance.AddCoin(-costValue); // æ‰£é™¤é‡‘å¸
+        AudioManager.Instance.PlayAudioClip(AudioConfig.BuyOrSell); // æ’­æ”¾è´­ä¹°éŸ³æ•ˆ
+        GameManager.Instance.isDoubleCoinEnabled = true; // å¯ç”¨åŒå€é‡‘å¸æŠ€èƒ½
     }
 }

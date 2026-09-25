@@ -8,6 +8,7 @@ public class AudioManager : MonoBehaviour
     public AudioSource soundAudiosource;
     public AudioSource BGMAudioSource;
     public AudioClip getCoin;
+    private readonly Dictionary<string, AudioClip> _clips = new();
 
     private void Awake()
     {
@@ -16,11 +17,11 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        PlayBGM(AudioConfig.BGM);// ²¥·Å±³¾°ÒôÀÖ
+        PlayBGM(AudioConfig.BGM);// æ’­æ”¾èƒŒæ™¯éŸ³ä¹
     }
 
     /// <summary>
-    /// Í£Ö¹ËùÓĞÒôÆµ²¥·Å
+    /// åœæ­¢æ‰€æœ‰éŸ³é¢‘æ’­æ”¾
     /// </summary>
     public void PauseAudioSourceAll()
     {
@@ -28,7 +29,7 @@ public class AudioManager : MonoBehaviour
         BGMAudioSource.Pause();
     }
     /// <summary>
-    /// ¼ÌĞø²¥·ÅËùÓĞÒôÆµ
+    /// ç»§ç»­æ’­æ”¾æ‰€æœ‰éŸ³é¢‘
     /// </summary>
     public void ContinueAudioSourceAll()
     {
@@ -38,28 +39,41 @@ public class AudioManager : MonoBehaviour
 
     public void PlayAudioClip(string path, Vector3 playPosition)
     {
-        AudioClip ac = Resources.Load<AudioClip>(path);
-        AudioSource.PlayClipAtPoint(ac, playPosition);
+        LoadClip(path, ac => AudioSource.PlayClipAtPoint(ac, playPosition));
     }
     public void PlayAudioClip(string path, AudioSource audioSource)
     {
-        AudioClip ac = Resources.Load<AudioClip>(path);
-        audioSource.PlayOneShot(ac);
+        LoadClip(path, ac => audioSource.PlayOneShot(ac));
     }
     public void PlayAudioClip(string path)
     {
-        AudioClip ac = Resources.Load<AudioClip>(path);
-        soundAudiosource.PlayOneShot(ac);
+        LoadClip(path, ac => soundAudiosource.PlayOneShot(ac));
     }
 
     /// <summary>
-    /// ²¥·ÅBGM
+    /// æ’­æ”¾BGM
     /// </summary>
     /// <param name="path"></param>
     public void PlayBGM(string path)
     {
-        AudioClip ac = Resources.Load<AudioClip>(path);
-        BGMAudioSource.clip = ac;
-        BGMAudioSource.Play();
+        LoadClip(path, ac => {
+            BGMAudioSource.clip = ac;
+            BGMAudioSource.Play();
+        });
+    }
+
+    private void LoadClip(string resName, System.Action<AudioClip> callback)
+    {
+        if (_clips.TryGetValue(resName, out var clip) && clip != null)
+        {
+            callback?.Invoke(clip);
+            return;
+        }
+
+        ABResMgr.Instance.LoadResAsync<AudioClip>("audio", resName, loadedClip => {
+            if (loadedClip == null) return;
+            _clips[resName] = loadedClip;
+            callback?.Invoke(loadedClip);
+        });
     }
 }

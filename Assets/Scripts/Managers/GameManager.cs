@@ -6,15 +6,15 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; set; }
-    public int coins; //Íæ¼ÒÊÕ¼¯µÄ½ğ±ÒÊıÁ¿
-    public bool isDoubleCoinEnabled = false; // ÊÇ·ñÆôÓÃË«±¶½ğ±Ò¼¼ÄÜ
+    public int coins; //ç©å®¶æ”¶é›†çš„é‡‘å¸æ•°é‡
+    public bool isDoubleCoinEnabled = false; // æ˜¯å¦å¯ç”¨åŒå€é‡‘å¸æŠ€èƒ½
     [SerializeField]
-    private bool resetPlayerPrefs = false; // ÊÇ·ñÔÚ±à¼­Æ÷ÖĞÖØÖÃPlayerPrefs
+    private bool resetPlayerPrefs = false; // æ˜¯å¦åœ¨ç¼–è¾‘å™¨ä¸­é‡ç½®PlayerPrefs
     private void Awake()
     {
+        MyFrameWork.UIManager.Instance.EnsureInitialized();
         Instance = this;
         coins = 0;
-        UIManager.Instance.coinsText.text = coins.ToString();
 #if UNITY_EDITOR
         if (resetPlayerPrefs)
         {
@@ -29,73 +29,73 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÔİÍ£²Ëµ¥
+    /// æš‚åœèœå•
     /// </summary>
     private void PauseUpdate()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Pause(); // °´ÏÂEsc¼üÔİÍ£ÓÎÏ·
-            UIManager.Instance.PausePanel.SetActive(true); // ÏÔÊ¾ÔİÍ£Ãæ°å
+            Pause(); // æŒ‰ä¸‹Escé”®æš‚åœæ¸¸æˆ
+            MyFrameWork.UIManager.Instance.ShowPanel<PausePanel>(E_UILayer.Top); // æ˜¾ç¤ºæš‚åœé¢æ¿
         }
     }
 
     /// <summary>
-    /// ÓÎÏ·ÔİÍ£·½·¨
+    /// æ¸¸æˆæš‚åœæ–¹æ³•
     /// </summary>
     public void Pause(bool isAudioPause = true)
     {
         if (isAudioPause)
         {
             AudioManager.Instance.PauseAudioSourceAll();
-            AudioManager.Instance.PlayAudioClip(AudioConfig.PauseGame); // ²¥·ÅÔİÍ£ÒôĞ§
+            AudioManager.Instance.PlayAudioClip(AudioConfig.PauseGame); // æ’­æ”¾æš‚åœéŸ³æ•ˆ
         }
-        Time.timeScale = 0; // ÔİÍ£ÓÎÏ·
+        Time.timeScale = 0; // æš‚åœæ¸¸æˆ
     }
 
     /// <summary>
-    /// ÓÎÏ·»Ö¸´·½·¨
+    /// æ¸¸æˆæ¢å¤æ–¹æ³•
     /// </summary>
     public void Resume(bool isAudioUnpause = true)
     {
         if (isAudioUnpause)
         {
             AudioManager.Instance.ContinueAudioSourceAll();
-            AudioManager.Instance.PlayAudioClip(AudioConfig.UnpauseGame); // ²¥·Å»Ö¸´ÒôĞ§
+            AudioManager.Instance.PlayAudioClip(AudioConfig.UnpauseGame); // æ’­æ”¾æ¢å¤éŸ³æ•ˆ
         }
-        Time.timeScale = 1; // »Ö¸´ÓÎÏ·
+        Time.timeScale = 1; // æ¢å¤æ¸¸æˆ
     }
 
     /// <summary>
-    /// ÖØÖÃ´æµµÊı¾İÊ±µ÷ÓÃ
+    /// é‡ç½®å­˜æ¡£æ•°æ®æ—¶è°ƒç”¨
     /// </summary>
     public void PlayerPrefsReset_Editor()
     {
-        PlayerPrefs.DeleteAll(); // É¾³ıËùÓĞPlayerPrefsÊı¾İ
+        PlayerPrefs.DeleteAll(); // åˆ é™¤æ‰€æœ‰PlayerPrefsæ•°æ®
         UIManager.Instance.maxHistoryHeight = 0;
-        PlayerPrefs.Save(); // ±£´æ¸ü¸Ä
+        PlayerPrefs.Save(); // ä¿å­˜æ›´æ”¹
     }
 
     /// <summary>
-    /// Ôö¼Ó/¼õÉÙ½ğ±ÒÊıÁ¿
+    /// å¢åŠ /å‡å°‘é‡‘å¸æ•°é‡
     /// </summary>
-    /// <param name="vaule">Ôö¼õÊıÁ¿</param>
+    /// <param name="vaule">å¢å‡æ•°é‡</param>
     public void AddCoin(int vaule = 1)
     {
-        coins += vaule; // Ôö¼Ó½ğ±ÒÊıÁ¿
+        coins += vaule; // å¢åŠ é‡‘å¸æ•°é‡
     }
 
     /// <summary>
-    /// °´Å¥×¢²áÊÂ¼ş:ÖØÆôÓÎÏ·
+    /// æŒ‰é’®æ³¨å†Œäº‹ä»¶:é‡å¯æ¸¸æˆ
     /// </summary>
     public void Btn_RestartGame()
     {
-        Resume(); // »Ö¸´ÓÎÏ·
+        Resume(); // æ¢å¤æ¸¸æˆ
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }
 
     /// <summary>
-    /// °´Å¥×¢²áÊÂ¼ş:ÍË³öÓÎÏ·
+    /// æŒ‰é’®æ³¨å†Œäº‹ä»¶:é€€å‡ºæ¸¸æˆ
     /// </summary>
     public void Btn_QuitGame()
     {
@@ -107,11 +107,11 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// °´Å¥×¢²áÊÂ¼ş:»Ö¸´ÓÎÏ·
+    /// æŒ‰é’®æ³¨å†Œäº‹ä»¶:æ¢å¤æ¸¸æˆ
     /// </summary>
     public void Btn_ResumeGame()
     {
-        Resume(); // »Ö¸´ÓÎÏ·
-        UIManager.Instance.PausePanel.SetActive(false); // Òş²ØÔİÍ£Ãæ°å
+        Resume(); // æ¢å¤æ¸¸æˆ
+        MyFrameWork.UIManager.Instance.HidePanel<PausePanel>(); // éšè—æš‚åœé¢æ¿
     }
 }

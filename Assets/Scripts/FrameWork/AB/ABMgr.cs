@@ -28,7 +28,13 @@ public class ABMgr : SingletonMonoAutoBase<ABMgr> {
     public void LoadMainBundle() {
         if (_mainBundle is not null) return;
         _mainBundle = AssetBundle.LoadFromFile(_pathUrl + MainAbName);
+        if (_mainBundle is null) {
+            Debug.LogError($"未找到主 AB 包：{_pathUrl + MainAbName}");
+            return;
+        }
         _mainManifest = _mainBundle.LoadAsset<AssetBundleManifest>("AssetBundleManifest");
+        if (_mainManifest is null)
+            Debug.LogError($"主 AB 包中未找到 AssetBundleManifest：{MainAbName}");
     }
 
     #region Load

@@ -13,11 +13,6 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI coinsText; // ����ռ��Ľ�������ı�
     public TextMeshProUGUI shopCoinText; // �̵���ʾ�Ľ�������ı�
     public Image fog;//��Ч��
-    public GameObject ShopPanel; // �̵����
-    public GameObject PausePanel; // ��ͣ���
-    public GameObject DeadPanel; // ����������
-    public GameObject NoticePanel; // ��ʾ���
-    public Toggle noticeNoAgain; // ������ʾ����
     public float maxHistoryHeight = 0; // �����ʷ��߸߶�
     private float maxHeight = 0;//��ұ�����߸߶�
     private float idleHeight;//��ҳ�ʼ�߶�
@@ -32,11 +27,7 @@ public class UIManager : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("NoticeNoAgain", 0) == 0)//û�й�ѡ������ʾ������ʾ��ʾ
         {
-            NoticePanel.SetActive(true);
-        }
-        else
-        {
-            NoticePanel.SetActive(false);
+            MyFrameWork.UIManager.Instance.ShowPanel<NoticePanel>(E_UILayer.System);
         }
 
         idleHeight = PlayerController.Instance.transform.position.y;
@@ -109,7 +100,7 @@ public class UIManager : MonoBehaviour
     {
         GameManager.Instance.Pause(false); // ��ͣ��Ϸ������ͣ��Ƶ
         AudioManager.Instance.PlayAudioClip(AudioConfig.OpenShop); // ���Ŵ��̵���Ч
-        ShopPanel.SetActive(true);
+        MyFrameWork.UIManager.Instance.ShowPanel<ShopPanel>(E_UILayer.Top);
     }
     /// <summary>
     /// �����̵���壬�ָ���Ϸ
@@ -118,7 +109,7 @@ public class UIManager : MonoBehaviour
     {
         GameManager.Instance.Resume(false); // �ָ���Ϸ, ���ָ���Ƶ
         AudioManager.Instance.PlayAudioClip(AudioConfig.CloseShop); // ���Źر��̵���Ч
-        ShopPanel.SetActive(false);
+        MyFrameWork.UIManager.Instance.HidePanel<ShopPanel>();
     }
 
     /// <summary>
@@ -126,16 +117,16 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void Btn_HideNoticePanel()
     {
-        NoticePanel.SetActive(false);
+        MyFrameWork.UIManager.Instance.HidePanel<NoticePanel>();
     }
 
     /// <summary>
     /// �л������¼������治����ʾ״̬
     /// </summary>
-    public void Toggle_SaveState()
+    public void Toggle_SaveState(bool isOn)
     {
         //0Ϊû�й�ѡ��1Ϊ��ѡ
-        PlayerPrefs.SetInt("NoticeNoAgain", noticeNoAgain.isOn ? 1 : 0);
+        PlayerPrefs.SetInt("NoticeNoAgain", isOn ? 1 : 0);
         PlayerPrefs.Save();
     }
 }

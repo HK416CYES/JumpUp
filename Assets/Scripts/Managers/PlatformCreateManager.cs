@@ -29,6 +29,7 @@ public class PlatformCreateManager : MonoBehaviour
     public float minHeight = 1.5f; // 平台生成的Y坐标范围
     private int allWeight = 0; // 所有平台的权重总和
     private Vector3? lastGeneratedPosition;
+    private bool _runtimePrefabsReady;
 
     private void Awake()
     {
@@ -37,7 +38,36 @@ public class PlatformCreateManager : MonoBehaviour
 
     private void Start()
     {
-        CalculateAllWeightOnStart();
+        LoadRuntimePrefabs();
+    }
+
+    private void LoadRuntimePrefabs()
+    {
+        var pendingCount = platformPrefabs.Length + 1;
+        void CompleteOne()
+        {
+            pendingCount--;
+            if (pendingCount > 0) return;
+            CalculateAllWeightOnStart();
+            _runtimePrefabsReady = true;
+        }
+
+        for (var i = 0; i < platformPrefabs.Length; i++)
+        {
+            var index = i;
+            ABResMgr.Instance.LoadResAsync<GameObject>("prefab", platformPrefabs[index].platformName, prefab =>
+            {
+                if (prefab != null) platformPrefabs[index].platformObject = prefab;
+                CompleteOne();
+            });
+        }
+
+        var coinName = coinObject == null ? "Coin" : coinObject.name;
+        ABResMgr.Instance.LoadResAsync<GameObject>("prefab", coinName, prefab =>
+        {
+            if (prefab != null) coinObject = prefab;
+            CompleteOne();
+        });
     }
 
     /// <summary>
@@ -45,6 +75,7 @@ public class PlatformCreateManager : MonoBehaviour
     /// </summary>
     private void CalculateAllWeightOnStart()
     {
+        allWeight = 0;
         for (int i = 0; i < platformPrefabs.Length; i++)
         {
             allWeight += platformPrefabs[i].weight;
@@ -58,7 +89,7 @@ public class PlatformCreateManager : MonoBehaviour
     /// </summary>
     public void CreateNewPlatform()
     {
-        if (platformsActive.Count == 0) return;
+        if (!_runtimePrefabsReady || platformsActive.Count == 0) return;
 
         // 根据权重随机选择一个平台类型
         int ramIndex = UnityEngine.Random.Range(1, allWeight + 1);
