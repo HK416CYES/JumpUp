@@ -34,6 +34,8 @@ public class Platform : MonoBehaviour
             !PlatformCreateManager.Instance.platformsActive.Contains(this))
         {
             PlatformCreateManager.Instance.platformsActive.Add(this);
+            PlatformCreateManager.Instance.platformsActive.Sort(
+                (left, right) => left.transform.position.y.CompareTo(right.transform.position.y));
         }
     }
 
