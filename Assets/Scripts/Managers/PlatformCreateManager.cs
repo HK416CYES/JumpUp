@@ -27,6 +27,7 @@ public class PlatformCreateManager : MonoBehaviour
     public float maxX = 10f;          // 场景最右边界
     public float maxHeight = 2.5f;
     public float minHeight = 1.5f; // 平台生成的Y坐标范围
+    [SerializeField] private bool enableGenerationDiagnostics = true;
     private int allWeight = 0; // 所有平台的权重总和
 
     private void Awake()
@@ -75,6 +76,16 @@ public class PlatformCreateManager : MonoBehaviour
 
         // 获取当前平台列表中最后一个生成的平台位置
         Vector3 lastPos = platformsActive[platformsActive.Count - 1].transform.position;
+        float highestY = float.MinValue;
+        Platform highestPlatform = null;
+        foreach (var platform in platformsActive)
+        {
+            if (platform != null && platform.transform.position.y > highestY)
+            {
+                highestY = platform.transform.position.y;
+                highestPlatform = platform;
+            }
+        }
         //是否向左生成，否则向右
         bool isLeft = UnityEngine.Random.Range(0, 2) == 0;
         //新平台Y坐标
@@ -108,6 +119,15 @@ public class PlatformCreateManager : MonoBehaviour
         }
 
         Vector3 newPos = new Vector3(newX, newY, 0);
+
+        if (enableGenerationDiagnostics)
+        {
+            Debug.Log($"[PlatformGeneration] active={platformsActive.Count}, " +
+                      $"listLast={platformsActive[platformsActive.Count - 1].name}@{lastPos}, " +
+                      $"highest={highestPlatform?.name}@Y={highestY:F3}, " +
+                      $"selected={selectedPlatform.platformObject.name}, " +
+                      $"rangeY=[{minHeight:F3},{maxHeight:F3}], new={newPos}, deltaY={newY - lastPos.y:F3}");
+        }
 
         // 实例化新平台
         var platformObject = PoolManager.Instance.GetObj(
