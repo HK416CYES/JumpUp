@@ -112,7 +112,7 @@ public class PlatformCreateManager : MonoBehaviour
         // 实例化新平台
         var platformObject = PoolManager.Instance.GetObj(
             selectedPlatform.platformObject,
-            $"Platform_{selectedPlatform.platformObject.name}",
+            selectedPlatform.platformObject.name,
             newPos,
             Quaternion.identity);
 
@@ -122,7 +122,7 @@ public class PlatformCreateManager : MonoBehaviour
         {
             PoolManager.Instance.GetObj(
                 coinObject,
-                $"Coin_{coinObject.name}",
+                coinObject.name,
                 newPos + Vector3.up,
                 Quaternion.identity);
         }
@@ -130,22 +130,20 @@ public class PlatformCreateManager : MonoBehaviour
 
     public string GetPoolName(Platform platform)
     {
-        if (platform.name.StartsWith("Platform_")) return platform.name;
-
         foreach (var prefab in platformPrefabs)
         {
             if (prefab.platformObject == null) continue;
 
             string prefabName = prefab.platformObject.name;
             if (platform.name == prefabName || platform.name == $"{prefabName}(Clone)")
-                return $"Platform_{prefabName}";
+                return prefabName;
         }
 
-        return $"Platform_{platform.name}";
+        return platform.name;
     }
 
     public string GetCoinPoolName()
     {
-        return coinObject == null ? null : $"Coin_{coinObject.name}";
+        return coinObject == null ? null : coinObject.name;
     }
 }
