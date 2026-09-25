@@ -39,6 +39,12 @@ public class Platform : MonoBehaviour
         }
     }
 
+    public void ActivateAsRuntimePlatform()
+    {
+        isdefult = false;
+        RegisterAsActivePlatform();
+    }
+
     // Update is called once per frame
     void Update()
     {

@@ -92,7 +92,8 @@ public class PlatformCreateManager : MonoBehaviour
     /// </summary>
     public void CreateNewPlatform()
     {
-        if (!_runtimePrefabsReady || platformsActive.Count == 0) return;
+        platformsActive.RemoveAll(platform => platform == null || !platform.gameObject.activeInHierarchy);
+        if (!_runtimePrefabsReady || platformPrefabs.Length == 0 || allWeight <= 0) return;
 
         // 根据权重随机选择一个平台类型
         int ramIndex = UnityEngine.Random.Range(1, allWeight + 1);
@@ -108,8 +109,16 @@ public class PlatformCreateManager : MonoBehaviour
             }
         }
 
-        // 获取当前平台列表中最后一个生成的平台位置
-        Vector3 lastPos = platformsActive[platformsActive.Count - 1].transform.position;
+        // 优先沿用仍在场的平台；如果连续回收使列表暂时为空，
+        // 则从上一次生成位置续接，避免无限模式在高处断链。
+        Vector3 lastPos;
+        if (platformsActive.Count > 0)
+            lastPos = platformsActive[platformsActive.Count - 1].transform.position;
+        else if (lastGeneratedPosition.HasValue)
+            lastPos = lastGeneratedPosition.Value;
+        else
+            return;
+
         // 连续回收多个旧平台时，活动列表可能尚未保留上一次新平台；
         // 始终以前一次生成的平台为优先基准，保持生成链的高度间距。
         if (lastGeneratedPosition.HasValue && lastGeneratedPosition.Value.y > lastPos.y)
@@ -155,6 +164,9 @@ public class PlatformCreateManager : MonoBehaviour
             selectedPlatform.platformObject.name,
             newPos,
             Quaternion.identity);
+        var platform = platformObject.GetComponent<Platform>();
+        if (platform != null)
+            platform.ActivateAsRuntimePlatform();
 
         //10%的概率生成金币
         ramIndex = UnityEngine.Random.Range(1, 101);
