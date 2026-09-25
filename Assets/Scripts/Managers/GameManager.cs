@@ -35,8 +35,13 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Pause(); // 按下Esc键暂停游戏
-            MyFrameWork.UIManager.Instance.ShowPanel<PausePanel>(E_UILayer.Top); // 显示暂停面板
+            if (MyFrameWork.UIManager.Instance.IsPanelVisible<PausePanel>())
+                Btn_ResumeGame();
+            else
+            {
+                Pause(); // 按下Esc键暂停游戏
+                MyFrameWork.UIManager.Instance.ShowPanel<PausePanel>(E_UILayer.Top); // 显示暂停面板
+            }
         }
     }
 

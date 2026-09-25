@@ -35,10 +35,7 @@ namespace ObjectPool {
         /// <param name="rootObjName">容器名</param>
         /// <param name="usedObj">创建容器时产生的对象池单位</param>
         public PoolData(GameObject poolRoot, string rootObjName, GameObject usedObj) {
-            if (PoolManager.IsEnableLayout) {
-                rootObj = new GameObject(rootObjName);
-                rootObj.transform.SetParent(poolRoot.transform);
-            }
+            EnsureRoot(poolRoot, rootObjName);
 
             var pooledObj = usedObj.GetComponent<PooledObj>();
             if (pooledObj is null) {
@@ -48,6 +45,13 @@ namespace ObjectPool {
 
             maxNum = pooledObj.maxNum;
             PushUsedList(usedObj);
+        }
+
+        public void EnsureRoot(GameObject poolRoot, string rootObjName) {
+            if (!PoolManager.IsEnableLayout || rootObj != null) return;
+
+            rootObj = new GameObject(rootObjName);
+            rootObj.transform.SetParent(poolRoot.transform);
         }
 
         private GameObject TakeForUse() {
@@ -86,7 +90,9 @@ namespace ObjectPool {
             CleanupDestroyedObjects();
             if (dataStack.Contains(obj)) return;
             obj.SetActive(false);
-            if (PoolManager.IsEnableLayout) obj.transform.SetParent(rootObj.transform);
+            if (obj == null) return;
+            if (PoolManager.IsEnableLayout && rootObj != null)
+                obj.transform.SetParent(rootObj.transform);
             dataStack.Push(obj);
             usedList.Remove(obj);
         }
@@ -115,8 +121,10 @@ namespace ObjectPool {
 
         private GameObject PoolRoot {
             get {
-                if (_poolRoot is null && IsEnableLayout)
+                if (_poolRoot == null && IsEnableLayout) {
                     _poolRoot = new GameObject("PoolRoot");
+                    Object.DontDestroyOnLoad(_poolRoot);
+                }
 
                 return _poolRoot;
             }
@@ -136,6 +144,7 @@ namespace ObjectPool {
                 _poolDic.Add(name, new PoolData(PoolRoot, name, result));
             }
             else if (_poolDic[name].Count > 0 || _poolDic[name].Overflow) { // 有容器且有可用对象或已用对象超过上限时
+                _poolDic[name].EnsureRoot(PoolRoot, name);
                 result = _poolDic[name].Pop();
             }
             else { // 有容器但没有可用对象了且已用对象没有超出上限
@@ -191,6 +200,7 @@ namespace ObjectPool {
                 _poolDic.Add(poolName, new PoolData(PoolRoot, poolName, result));
             }
             else if (_poolDic[poolName].Count > 0 || _poolDic[poolName].Overflow) {
+                _poolDic[poolName].EnsureRoot(PoolRoot, poolName);
                 result = _poolDic[poolName].Pop(position, rotation);
             }
             else {
@@ -213,7 +223,7 @@ namespace ObjectPool {
         }
 
         private static void EnsurePooledObj(GameObject obj) {
-            if (obj.GetComponent<PooledObj>() is null)
+            if (obj != null && obj.GetComponent<PooledObj>() is null)
                 obj.AddComponent<PooledObj>();
         }
 
@@ -231,6 +241,7 @@ namespace ObjectPool {
         public bool PushObj(GameObject obj) {
             //if (!poolDic.ContainsKey(obj.name)) poolDic.Add(obj.name, new PoolData(PoolRoot, obj.name));
             if (obj == null || !_poolDic.ContainsKey(obj.name)) return false; // 不在对象池管理下的对象
+            _poolDic[obj.name].EnsureRoot(PoolRoot, obj.name);
             _poolDic[obj.name].Push(obj);
             return true;
         }
@@ -239,7 +250,7 @@ namespace ObjectPool {
         /// 回收对象；未注册的场景对象会按指定池名称登记后再回收。
         /// </summary>
         public bool PushObj(GameObject obj, string poolName) {
-            if (obj is null || string.IsNullOrWhiteSpace(poolName)) return false;
+            if (obj == null || string.IsNullOrWhiteSpace(poolName)) return false;
 
             obj.name = poolName;
             if (!_poolDic.TryGetValue(poolName, out var pool)) {
@@ -248,6 +259,7 @@ namespace ObjectPool {
                 _poolDic.Add(poolName, pool);
             }
 
+            pool.EnsureRoot(PoolRoot, poolName);
             pool.Push(obj);
             return true;
         }

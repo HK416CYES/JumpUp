@@ -207,6 +207,14 @@ namespace MyFrameWork {
             }
         }
 
+        public bool IsPanelVisible<T>() where T : BasePanel {
+            var panelName = typeof(T).Name;
+            return _panelDic.TryGetValue(panelName, out var value)
+                   && value is PanelInfo<T> panelInfo
+                   && panelInfo.Panel != null
+                   && panelInfo.Panel.gameObject.activeInHierarchy;
+        }
+
         public void GetPanel<T>(UnityAction<T> callBack) where T : BasePanel {
             var panelName = typeof(T).Name;
             if (!_panelDic.TryGetValue(panelName, out var value)) return;
