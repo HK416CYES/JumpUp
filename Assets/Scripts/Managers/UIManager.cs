@@ -11,7 +11,6 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI heightText;//�����߸߶�
     public TextMeshProUGUI maxHistoryHeightText;//�����ʷ��߸߶�
     public TextMeshProUGUI coinsText; // ����ռ��Ľ�������ı�
-    public TextMeshProUGUI shopCoinText; // �̵���ʾ�Ľ�������ı�
     public Image fog;//��Ч��
     public float maxHistoryHeight = 0; // �����ʷ��߸߶�
     private float maxHeight = 0;//��ұ�����߸߶�
@@ -36,6 +35,7 @@ public class UIManager : MonoBehaviour
 
         heightText.text = maxHeight.ToString("F0"); // ���ó�ʼ�߶�
         maxHistoryHeightText.text = maxHistoryHeight.ToString("F0"); // ���ó�ʼ��ʷ��߸߶�
+        CoinsUIUpdate();
         if (PlayerPrefs.GetFloat("MaxHistoryHeight") < 0.1)//����ǵ�һ�ν�����Ϸ
         {
             historyHeightNoticed = true;//������ʾ��ʷ�߶���ʾ
@@ -90,9 +90,8 @@ public class UIManager : MonoBehaviour
     /// </summary>
     private void CoinsUIUpdate()
     {
-        if (GameManager.Instance == null || coinsText == null || shopCoinText == null) return;
+        if (GameManager.Instance == null || coinsText == null) return;
         coinsText.text = GameManager.Instance.coins.ToString(); // ����UI��ʾ�Ľ������
-        shopCoinText.text = GameManager.Instance.coins.ToString(); // �����̵���ʾ�Ľ������
     }
 
     /// <summary>

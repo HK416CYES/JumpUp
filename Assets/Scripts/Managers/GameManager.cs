@@ -90,6 +90,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void Btn_RestartGame()
     {
+        MyFrameWork.UIManager.Instance.HidePanel<DeadPanel>(true);
         Resume(); // 恢复游戏
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }

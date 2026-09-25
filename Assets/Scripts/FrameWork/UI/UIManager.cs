@@ -173,6 +173,7 @@ namespace MyFrameWork {
 
                 var father = GetLayerFather(layer) ?? _midLayer;
                 var panelObj = Object.Instantiate(res, father, false);
+                panelObj.SetActive(true);
                 var panel = panelObj.GetComponent<T>();
                 panelInfo.Panel = panel;
                 panel.ShowMe();
