@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[Serializable]
+public struct PlatformPrefab
+{
+    public string platformName;       // 平台名称
+    public GameObject platformObject; // 平台对象
+    public float maxDisX;             // 该平台的最大随机水平距离
+    public float minDisX;             // 该平台的最小随机水平距离
+    public int weight;                // 平台生成权重
+}
+
+public class PlatformCreateManager : MonoBehaviour
+{
+    public static PlatformCreateManager Instance { get; set; }
+
+    //当前场景中所有实例化的平台列表
+    public List<Platform> platformsActive = new List<Platform>();
+    public PlatformPrefab[] platformPrefabs; // 平台预制体
+    public GameObject coinObject;     // 平台上生成的金币对象
+    [Range(1, 100)]
+    public int coinProbability = 5; // 硬币生成概率，1-100之间
+    public float minX = -10f;         // 场景最左边界
+    public float maxX = 10f;          // 场景最右边界
+    public float maxHeight = 2.5f;
+    public float minHeight = 1.5f; // 平台生成的Y坐标范围
+    private int allWeight = 0; // 所有平台的权重总和
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void Start()
+    {
+        CalculateAllWeightOnStart();
+    }
+
+    /// <summary>
+    /// 遍历所有平台预制体，计算它们的权重总和。
+    /// </summary>
+    private void CalculateAllWeightOnStart()
+    {
+        for (int i = 0; i < platformPrefabs.Length; i++)
+        {
+            allWeight += platformPrefabs[i].weight;
+        }
+    }
+
+    /// <summary>
+    /// 创建一个新的平台，并将其添加到平台列表中。
+    /// 新平台会在当前最上方的平台附近生成，生成位置受左右边界和间距限制，
+    /// 以保证平台不会超出场景范围或重叠。
+    /// </summary>
+    public void CreateNewPlatform()
+    {
+        if (platformsActive.Count == 0) return;
+
+        // 根据权重随机选择一个平台类型
+        int ramIndex = UnityEngine.Random.Range(1, allWeight + 1);
+        int currentWeight = 0;
+        PlatformPrefab selectedPlatform = platformPrefabs[0];
+        foreach (var pp in platformPrefabs)
+        {
+            currentWeight += pp.weight;
+            if (ramIndex <= currentWeight)//随机的数字位于当前平台权重范围，选择该平台
+            {
+                selectedPlatform = pp;
+                break;
+            }
+        }
+
+        // 获取当前平台列表中最后一个生成的平台位置
+        Vector3 lastPos = platformsActive[platformsActive.Count - 1].transform.position;
+        //是否向左生成，否则向右
+        bool isLeft = UnityEngine.Random.Range(0, 2) == 0;
+        //新平台Y坐标
+        float newY = lastPos.y + UnityEngine.Random.Range(minHeight, maxHeight);
+
+        float newX;
+        float maxDisX = selectedPlatform.maxDisX;
+        float minDisX = selectedPlatform.minDisX;
+
+        if (isLeft)
+        {
+            float leftLimit = Mathf.Max(minX, lastPos.x - maxDisX);
+            float rightLimit = lastPos.x - minDisX;
+            if (rightLimit < leftLimit)
+            {
+                leftLimit = lastPos.x + minDisX;
+                rightLimit = Mathf.Min(maxX, lastPos.x + maxDisX);
+            }
+            newX = UnityEngine.Random.Range(leftLimit, rightLimit);
+        }
+        else
+        {
+            float leftLimit = lastPos.x + minDisX;
+            float rightLimit = Mathf.Min(maxX, lastPos.x + maxDisX);
+            if (leftLimit > rightLimit)
+            {
+                rightLimit = lastPos.x - minDisX;
+                leftLimit = Mathf.Max(minX, lastPos.x - maxDisX);
+            }
+            newX = UnityEngine.Random.Range(leftLimit, rightLimit);
+        }
+
+        Vector3 newPos = new Vector3(newX, newY, 0);
+
+        // 实例化新平台
+        Instantiate(selectedPlatform.platformObject, newPos, Quaternion.identity);
+
+        //10%的概率生成金币 
+        ramIndex = UnityEngine.Random.Range(1, 101);
+        if (ramIndex <= coinProbability)
+        {
+            Instantiate(coinObject, newPos + Vector3.up, Quaternion.identity);
+        }
+    }
+}
