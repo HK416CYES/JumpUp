@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using ObjectPool;
 using UnityEngine;
 
 public class Coin : MonoBehaviour
@@ -8,8 +9,11 @@ public class Coin : MonoBehaviour
     {
         if (PlayerController.Instance.transform.position.y - transform.position.y > 6)
         {
-            // Íæ¼Ò¸ßÓÚ´Ë½ğ±Ò6¸öµ¥Î»Ê±£¬É¾³ı´Ë½ğ±Ò
-            Destroy(gameObject);
+            // ç©å®¶é«˜äºæ­¤é‡‘å¸6ä¸ªå•ä½æ—¶ï¼Œåˆ é™¤æ­¤é‡‘å¸
+            if (!PoolManager.Instance.PushObj(
+                    gameObject,
+                    PlatformCreateManager.Instance.GetCoinPoolName()))
+                Destroy(gameObject);
         }
     }
 
@@ -17,11 +21,14 @@ public class Coin : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            // Íæ¼ÒÅöµ½½ğ±ÒÊ±£¬Ôö¼Ó½ğ±ÒÊıÁ¿£¬ÓĞË«±¶½ğ±Ò¼¼ÄÜÊ±Ôö¼ÓË«±¶
+            // ç©å®¶ç¢°åˆ°é‡‘å¸æ—¶ï¼Œå¢åŠ é‡‘å¸æ•°é‡ï¼Œæœ‰åŒå€é‡‘å¸æŠ€èƒ½æ—¶å¢åŠ åŒå€
             GameManager.Instance.AddCoin
                 (vaule: GameManager.Instance.isDoubleCoinEnabled ? 2 : 1);
             AudioManager.Instance.PlayAudioClip(AudioConfig.GetCoinSound);
-            Destroy(gameObject);
+            if (!PoolManager.Instance.PushObj(
+                    gameObject,
+                    PlatformCreateManager.Instance.GetCoinPoolName()))
+                Destroy(gameObject);
         }
     }
 }

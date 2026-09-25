@@ -1,32 +1,33 @@
 using System;
 using System.Collections.Generic;
+using ObjectPool;
 using UnityEngine;
 
 [Serializable]
 public struct PlatformPrefab
 {
-    public string platformName;       // Æ½Ì¨Ãû³Æ
-    public GameObject platformObject; // Æ½Ì¨¶ÔÏó
-    public float maxDisX;             // ¸ÃÆ½Ì¨µÄ×î´óËæ»úË®Æ½¾àÀë
-    public float minDisX;             // ¸ÃÆ½Ì¨µÄ×îĞ¡Ëæ»úË®Æ½¾àÀë
-    public int weight;                // Æ½Ì¨Éú³ÉÈ¨ÖØ
+    public string platformName;       // å¹³å°åç§°
+    public GameObject platformObject; // å¹³å°å¯¹è±¡
+    public float maxDisX;             // è¯¥å¹³å°çš„æœ€å¤§éšæœºæ°´å¹³è·ç¦»
+    public float minDisX;             // è¯¥å¹³å°çš„æœ€å°éšæœºæ°´å¹³è·ç¦»
+    public int weight;                // å¹³å°ç”Ÿæˆæƒé‡
 }
 
 public class PlatformCreateManager : MonoBehaviour
 {
     public static PlatformCreateManager Instance { get; set; }
 
-    //µ±Ç°³¡¾°ÖĞËùÓĞÊµÀı»¯µÄÆ½Ì¨ÁĞ±í
+    //å½“å‰åœºæ™¯ä¸­æ‰€æœ‰å®ä¾‹åŒ–çš„å¹³å°åˆ—è¡¨
     public List<Platform> platformsActive = new List<Platform>();
-    public PlatformPrefab[] platformPrefabs; // Æ½Ì¨Ô¤ÖÆÌå
-    public GameObject coinObject;     // Æ½Ì¨ÉÏÉú³ÉµÄ½ğ±Ò¶ÔÏó
+    public PlatformPrefab[] platformPrefabs; // å¹³å°é¢„åˆ¶ä½“
+    public GameObject coinObject;     // å¹³å°ä¸Šç”Ÿæˆçš„é‡‘å¸å¯¹è±¡
     [Range(1, 100)]
-    public int coinProbability = 5; // Ó²±ÒÉú³É¸ÅÂÊ£¬1-100Ö®¼ä
-    public float minX = -10f;         // ³¡¾°×î×ó±ß½ç
-    public float maxX = 10f;          // ³¡¾°×îÓÒ±ß½ç
+    public int coinProbability = 5; // ç¡¬å¸ç”Ÿæˆæ¦‚ç‡ï¼Œ1-100ä¹‹é—´
+    public float minX = -10f;         // åœºæ™¯æœ€å·¦è¾¹ç•Œ
+    public float maxX = 10f;          // åœºæ™¯æœ€å³è¾¹ç•Œ
     public float maxHeight = 2.5f;
-    public float minHeight = 1.5f; // Æ½Ì¨Éú³ÉµÄY×ø±ê·¶Î§
-    private int allWeight = 0; // ËùÓĞÆ½Ì¨µÄÈ¨ÖØ×ÜºÍ
+    public float minHeight = 1.5f; // å¹³å°ç”Ÿæˆçš„Yåæ ‡èŒƒå›´
+    private int allWeight = 0; // æ‰€æœ‰å¹³å°çš„æƒé‡æ€»å’Œ
 
     private void Awake()
     {
@@ -39,7 +40,7 @@ public class PlatformCreateManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ±éÀúËùÓĞÆ½Ì¨Ô¤ÖÆÌå£¬¼ÆËãËüÃÇµÄÈ¨ÖØ×ÜºÍ¡£
+    /// éå†æ‰€æœ‰å¹³å°é¢„åˆ¶ä½“ï¼Œè®¡ç®—å®ƒä»¬çš„æƒé‡æ€»å’Œã€‚
     /// </summary>
     private void CalculateAllWeightOnStart()
     {
@@ -50,33 +51,33 @@ public class PlatformCreateManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ´´½¨Ò»¸öĞÂµÄÆ½Ì¨£¬²¢½«ÆäÌí¼Óµ½Æ½Ì¨ÁĞ±íÖĞ¡£
-    /// ĞÂÆ½Ì¨»áÔÚµ±Ç°×îÉÏ·½µÄÆ½Ì¨¸½½üÉú³É£¬Éú³ÉÎ»ÖÃÊÜ×óÓÒ±ß½çºÍ¼ä¾àÏŞÖÆ£¬
-    /// ÒÔ±£Ö¤Æ½Ì¨²»»á³¬³ö³¡¾°·¶Î§»òÖØµş¡£
+    /// åˆ›å»ºä¸€ä¸ªæ–°çš„å¹³å°ï¼Œå¹¶å°†å…¶æ·»åŠ åˆ°å¹³å°åˆ—è¡¨ä¸­ã€‚
+    /// æ–°å¹³å°ä¼šåœ¨å½“å‰æœ€ä¸Šæ–¹çš„å¹³å°é™„è¿‘ç”Ÿæˆï¼Œç”Ÿæˆä½ç½®å—å·¦å³è¾¹ç•Œå’Œé—´è·é™åˆ¶ï¼Œ
+    /// ä»¥ä¿è¯å¹³å°ä¸ä¼šè¶…å‡ºåœºæ™¯èŒƒå›´æˆ–é‡å ã€‚
     /// </summary>
     public void CreateNewPlatform()
     {
         if (platformsActive.Count == 0) return;
 
-        // ¸ù¾İÈ¨ÖØËæ»úÑ¡ÔñÒ»¸öÆ½Ì¨ÀàĞÍ
+        // æ ¹æ®æƒé‡éšæœºé€‰æ‹©ä¸€ä¸ªå¹³å°ç±»å‹
         int ramIndex = UnityEngine.Random.Range(1, allWeight + 1);
         int currentWeight = 0;
         PlatformPrefab selectedPlatform = platformPrefabs[0];
         foreach (var pp in platformPrefabs)
         {
             currentWeight += pp.weight;
-            if (ramIndex <= currentWeight)//Ëæ»úµÄÊı×ÖÎ»ÓÚµ±Ç°Æ½Ì¨È¨ÖØ·¶Î§£¬Ñ¡Ôñ¸ÃÆ½Ì¨
+            if (ramIndex <= currentWeight)//éšæœºçš„æ•°å­—ä½äºå½“å‰å¹³å°æƒé‡èŒƒå›´ï¼Œé€‰æ‹©è¯¥å¹³å°
             {
                 selectedPlatform = pp;
                 break;
             }
         }
 
-        // »ñÈ¡µ±Ç°Æ½Ì¨ÁĞ±íÖĞ×îºóÒ»¸öÉú³ÉµÄÆ½Ì¨Î»ÖÃ
+        // è·å–å½“å‰å¹³å°åˆ—è¡¨ä¸­æœ€åä¸€ä¸ªç”Ÿæˆçš„å¹³å°ä½ç½®
         Vector3 lastPos = platformsActive[platformsActive.Count - 1].transform.position;
-        //ÊÇ·ñÏò×óÉú³É£¬·ñÔòÏòÓÒ
+        //æ˜¯å¦å‘å·¦ç”Ÿæˆï¼Œå¦åˆ™å‘å³
         bool isLeft = UnityEngine.Random.Range(0, 2) == 0;
-        //ĞÂÆ½Ì¨Y×ø±ê
+        //æ–°å¹³å°Yåæ ‡
         float newY = lastPos.y + UnityEngine.Random.Range(minHeight, maxHeight);
 
         float newX;
@@ -108,14 +109,43 @@ public class PlatformCreateManager : MonoBehaviour
 
         Vector3 newPos = new Vector3(newX, newY, 0);
 
-        // ÊµÀı»¯ĞÂÆ½Ì¨
-        Instantiate(selectedPlatform.platformObject, newPos, Quaternion.identity);
+        // å®ä¾‹åŒ–æ–°å¹³å°
+        var platformObject = PoolManager.Instance.GetObj(
+            selectedPlatform.platformObject,
+            $"Platform_{selectedPlatform.platformObject.name}",
+            newPos,
+            Quaternion.identity);
 
-        //10%µÄ¸ÅÂÊÉú³É½ğ±Ò 
+        //10%çš„æ¦‚ç‡ç”Ÿæˆé‡‘å¸
         ramIndex = UnityEngine.Random.Range(1, 101);
         if (ramIndex <= coinProbability)
         {
-            Instantiate(coinObject, newPos + Vector3.up, Quaternion.identity);
+            PoolManager.Instance.GetObj(
+                coinObject,
+                $"Coin_{coinObject.name}",
+                newPos + Vector3.up,
+                Quaternion.identity);
         }
+    }
+
+    public string GetPoolName(Platform platform)
+    {
+        if (platform.name.StartsWith("Platform_")) return platform.name;
+
+        foreach (var prefab in platformPrefabs)
+        {
+            if (prefab.platformObject == null) continue;
+
+            string prefabName = prefab.platformObject.name;
+            if (platform.name == prefabName || platform.name == $"{prefabName}(Clone)")
+                return $"Platform_{prefabName}";
+        }
+
+        return $"Platform_{platform.name}";
+    }
+
+    public string GetCoinPoolName()
+    {
+        return coinObject == null ? null : $"Coin_{coinObject.name}";
     }
 }

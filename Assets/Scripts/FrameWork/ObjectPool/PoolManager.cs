@@ -8,13 +8,25 @@ namespace ObjectPool {
         private List<GameObject> usedList = new();
         private GameObject rootObj;
         private int maxNum;
-        public int Count => dataStack.Count;
-        public int UsedCount => usedList.Count;
+        public int Count { get { CleanupDestroyedObjects(); return dataStack.Count; } }
+        public int UsedCount { get { CleanupDestroyedObjects(); return usedList.Count; } }
 
         /// <summary>
         /// 对使用中的对象数量和最大容量进行比较，大于等于返回true，不再创建新对象，需要复用已有物体
         /// </summary>
-        public bool Overflow => usedList.Count >= maxNum;
+        public bool Overflow { get { CleanupDestroyedObjects(); return usedList.Count >= maxNum; } }
+
+        private void CleanupDestroyedObjects() {
+            if (dataStack.Count > 0) {
+                var alive = new Stack<GameObject>();
+                while (dataStack.Count > 0) {
+                    var obj = dataStack.Pop();
+                    if (obj != null) alive.Push(obj);
+                }
+                while (alive.Count > 0) dataStack.Push(alive.Pop());
+            }
+            usedList.RemoveAll(obj => obj == null);
+        }
 
         /// <summary>
         /// 对象池容器的构造函数
@@ -38,7 +50,8 @@ namespace ObjectPool {
             PushUsedList(usedObj);
         }
 
-        public GameObject Pop() {
+        private GameObject TakeForUse() {
+            CleanupDestroyedObjects();
             GameObject result;
 
             if (Count > 0) {
@@ -51,13 +64,27 @@ namespace ObjectPool {
             }
 
             usedList.Add(result);
-
-            result.SetActive(true);
             if (PoolManager.IsEnableLayout) result.transform.SetParent(null);
             return result;
         }
 
+        public GameObject Pop() {
+            var result = TakeForUse();
+            result.SetActive(true);
+            return result;
+        }
+
+        public GameObject Pop(Vector3 position, Quaternion rotation) {
+            var result = TakeForUse();
+            result.transform.SetPositionAndRotation(position, rotation);
+            result.SetActive(true);
+            return result;
+        }
+
         public void Push(GameObject obj) {
+            if (obj == null) return;
+            CleanupDestroyedObjects();
+            if (dataStack.Contains(obj)) return;
             obj.SetActive(false);
             if (PoolManager.IsEnableLayout) obj.transform.SetParent(rootObj.transform);
             dataStack.Push(obj);
@@ -65,7 +92,7 @@ namespace ObjectPool {
         }
 
         public void PushUsedList(GameObject obj) {
-            usedList.Add(obj);
+            if (obj != null && !usedList.Contains(obj)) usedList.Add(obj);
         }
     }
 
@@ -134,6 +161,63 @@ namespace ObjectPool {
         }
 
         /// <summary>
+        /// 从 Inspector 引用的预制体获取对象。
+        /// </summary>
+        /// <param name="prefab">需要复用的预制体</param>
+        /// <param name="poolName">对象池唯一名称</param>
+        public GameObject GetObj(GameObject prefab, string poolName) {
+            if (prefab is null) {
+                Debug.LogError("对象池预制体不能为空！");
+                return null;
+            }
+
+            return GetObj(prefab, poolName, prefab.transform.position, prefab.transform.rotation);
+        }
+
+        /// <summary>
+        /// 从 Inspector 引用的预制体获取对象，并在激活前设置 Transform。
+        /// </summary>
+        public GameObject GetObj(GameObject prefab, string poolName, Vector3 position, Quaternion rotation) {
+            if (prefab is null) {
+                Debug.LogError("对象池预制体不能为空！");
+                return null;
+            }
+
+            if (string.IsNullOrWhiteSpace(poolName)) poolName = prefab.name;
+
+            GameObject result;
+            if (!_poolDic.ContainsKey(poolName)) {
+                result = CreatePooledInstance(prefab, poolName, position, rotation);
+                _poolDic.Add(poolName, new PoolData(PoolRoot, poolName, result));
+            }
+            else if (_poolDic[poolName].Count > 0 || _poolDic[poolName].Overflow) {
+                result = _poolDic[poolName].Pop(position, rotation);
+            }
+            else {
+                result = CreatePooledInstance(prefab, poolName, position, rotation);
+                _poolDic[poolName].PushUsedList(result);
+            }
+
+            return result;
+        }
+
+        private static GameObject CreatePooledInstance(
+            GameObject prefab, string poolName, Vector3 position, Quaternion rotation) {
+            var result = Object.Instantiate(prefab, position, rotation);
+            result.name = poolName;
+
+            // 运行时补齐对象池标记，避免修改原有预制体资产。
+            EnsurePooledObj(result);
+
+            return result;
+        }
+
+        private static void EnsurePooledObj(GameObject obj) {
+            if (obj.GetComponent<PooledObj>() is null)
+                obj.AddComponent<PooledObj>();
+        }
+
+        /// <summary>
         /// 获取自定义数据结构类和逻辑类对象（不继承Mono）
         /// </summary>
         /// <typeparam name="T">数据类型</typeparam>
@@ -144,10 +228,28 @@ namespace ObjectPool {
             return new T();
         }
 
-        public void PushObj(GameObject obj) {
+        public bool PushObj(GameObject obj) {
             //if (!poolDic.ContainsKey(obj.name)) poolDic.Add(obj.name, new PoolData(PoolRoot, obj.name));
-            if (!_poolDic.ContainsKey(obj.name)) return; // 不在对象池管理下的对象
+            if (obj == null || !_poolDic.ContainsKey(obj.name)) return false; // 不在对象池管理下的对象
             _poolDic[obj.name].Push(obj);
+            return true;
+        }
+
+        /// <summary>
+        /// 回收对象；未注册的场景对象会按指定池名称登记后再回收。
+        /// </summary>
+        public bool PushObj(GameObject obj, string poolName) {
+            if (obj is null || string.IsNullOrWhiteSpace(poolName)) return false;
+
+            obj.name = poolName;
+            if (!_poolDic.TryGetValue(poolName, out var pool)) {
+                EnsurePooledObj(obj);
+                pool = new PoolData(PoolRoot, poolName, obj);
+                _poolDic.Add(poolName, pool);
+            }
+
+            pool.Push(obj);
+            return true;
         }
 
         public void PushObj<T>(T obj, string nameSpace = "") where T : class, IPoolObject {

@@ -1,19 +1,37 @@
 using System.Collections;
 using System.Collections.Generic;
+using ObjectPool;
 using UnityEngine;
 
 public class Platform : MonoBehaviour
 {
-    public bool isdefult = false;// ÊÇ·ñÊÇÄ¬ÈÏÆ½Ì¨
-    public float moveSpeed = 2f; // Æ½Ì¨ÒÆ¶¯ËÙ¶È
-    public float ToggleCD = 2; // Æ½Ì¨ÒÆ¶¯ÇĞ»»Ê±¼ä¼ä¸ô
-    private Vector2 direction = Vector2.left; // Æ½Ì¨ÒÆ¶¯·½Ïò
-    private float ToggleTimer = 0f; // ÓÃÓÚ¿ØÖÆÆ½Ì¨ÒÆ¶¯µÄ¶¨Ê±Æ÷
+    public bool isdefult = false;// æ˜¯å¦æ˜¯é»˜è®¤å¹³å°
+    public float moveSpeed = 2f; // å¹³å°ç§»åŠ¨é€Ÿåº¦
+    public float ToggleCD = 2; // å¹³å°ç§»åŠ¨åˆ‡æ¢æ—¶é—´é—´éš”
+    private Vector2 direction = Vector2.left; // å¹³å°ç§»åŠ¨æ–¹å‘
+    private float ToggleTimer = 0f; // ç”¨äºæ§åˆ¶å¹³å°ç§»åŠ¨çš„å®šæ—¶å™¨
 
     // Start is called before the first frame update
     void Start()
     {
-        if (!isdefult)//Èç¹û²»ÊÇÄ¬ÈÏµÄÔòÔÚplatformsÁĞ±íÖĞÌí¼Ó×Ô¼º
+        RegisterAsActivePlatform();
+    }
+
+    private void OnEnable()
+    {
+        RegisterAsActivePlatform();
+    }
+
+    private void OnDisable()
+    {
+        if (PlatformCreateManager.Instance != null)
+            PlatformCreateManager.Instance.platformsActive.Remove(this);
+    }
+
+    private void RegisterAsActivePlatform()
+    {
+        if (!isdefult && PlatformCreateManager.Instance != null &&
+            !PlatformCreateManager.Instance.platformsActive.Contains(this))
         {
             PlatformCreateManager.Instance.platformsActive.Add(this);
         }
@@ -25,16 +43,19 @@ public class Platform : MonoBehaviour
         //MoveUpadte();
         //MoveDritUpdate();
 
-        //Íæ¼Ò¸ßÓÚ´ËÆ½Ì¨6¸öµ¥Î»Ê±£¬É¾³ı´ËÆ½Ì¨
+        //ç©å®¶é«˜äºæ­¤å¹³å°6ä¸ªå•ä½æ—¶ï¼Œåˆ é™¤æ­¤å¹³å°
         if (PlayerController.Instance.transform.position.y - transform.position.y > 6)
         {
-            //¸üĞÂÍæ¼ÒËÀÍö´¥·¢Æ÷Î»ÖÃ
+            //æ›´æ–°ç©å®¶æ­»äº¡è§¦å‘å™¨ä½ç½®
             DieTrigger.Instance.transform.position =
                 new Vector2(DieTrigger.Instance.transform.position.x, transform.position.y);
-            //É¾³ı±¾Æ½Ì¨
+            //åˆ é™¤æœ¬å¹³å°
             PlatformCreateManager.Instance.platformsActive.Remove(this);
             PlatformCreateManager.Instance.CreateNewPlatform();
-            Destroy(gameObject);
+            if (!PoolManager.Instance.PushObj(
+                    gameObject,
+                    PlatformCreateManager.Instance.GetPoolName(this)))
+                Destroy(gameObject);
         }
     }
 
@@ -46,14 +67,14 @@ public class Platform : MonoBehaviour
             switch (ramIndex)
             {
                 case 0:
-                    direction = Vector2.left; // Ïò×óÒÆ¶¯
+                    direction = Vector2.left; // å‘å·¦ç§»åŠ¨
                     break;
                 case 1:
-                    direction = Vector2.right; // ÏòÓÒÒÆ¶¯
+                    direction = Vector2.right; // å‘å³ç§»åŠ¨
                     break;
             }
             float ramSpeed = Random.Range(0.5f, 3f);
-            moveSpeed = ramSpeed; // Ëæ»úÒÆ¶¯ËÙ¶È
+            moveSpeed = ramSpeed; // éšæœºç§»åŠ¨é€Ÿåº¦
             ToggleTimer = Time.time;
         }
     }
@@ -75,7 +96,10 @@ public class Platform : MonoBehaviour
     {
         PlatformCreateManager.Instance.platformsActive.Remove(this);
         PlatformCreateManager.Instance.CreateNewPlatform();
-        Destroy(gameObject);
+        if (!PoolManager.Instance.PushObj(
+                gameObject,
+                PlatformCreateManager.Instance.GetPoolName(this)))
+            Destroy(gameObject);
     }
 }
 

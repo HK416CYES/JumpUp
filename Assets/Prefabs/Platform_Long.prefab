@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 4429963221254128190}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.5, y: -3.18, z: 0.007742856}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.33570912, y: 0.33570912, z: 0.33570912}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -144,3 +144,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isdefult: 0
+  moveSpeed: 2
+  ToggleCD: 2
