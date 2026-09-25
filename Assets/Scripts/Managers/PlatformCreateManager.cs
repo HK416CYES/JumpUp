@@ -29,6 +29,7 @@ public class PlatformCreateManager : MonoBehaviour
     public float minHeight = 1.5f; // 平台生成的Y坐标范围
     [SerializeField] private bool enableGenerationDiagnostics = true;
     private int allWeight = 0; // 所有平台的权重总和
+    private Vector3? lastGeneratedPosition;
 
     private void Awake()
     {
@@ -86,6 +87,11 @@ public class PlatformCreateManager : MonoBehaviour
                 highestPlatform = platform;
             }
         }
+
+        // 连续回收多个旧平台时，活动列表可能尚未保留上一次新平台；
+        // 始终以前一次生成的平台为优先基准，保持生成链的高度间距。
+        if (lastGeneratedPosition.HasValue && lastGeneratedPosition.Value.y > lastPos.y)
+            lastPos = lastGeneratedPosition.Value;
         //是否向左生成，否则向右
         bool isLeft = UnityEngine.Random.Range(0, 2) == 0;
         //新平台Y坐标
@@ -119,6 +125,7 @@ public class PlatformCreateManager : MonoBehaviour
         }
 
         Vector3 newPos = new Vector3(newX, newY, 0);
+        lastGeneratedPosition = newPos;
 
         if (enableGenerationDiagnostics)
         {
