@@ -1,0 +1,23 @@
+ManifestFileVersion: 0
+CRC: 2185028572
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 529c8c7fc8bcdb54298694acbf3439b5
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 5e762ccb57c4caaabbb5a4199ac82c23
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 529c8c7fc8bcdb54298694acbf3439b5
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat
+Dependencies:
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/packages/com.unity.render-pipelines.universal/shaders/2d/sprite-lit-default.shader.ab

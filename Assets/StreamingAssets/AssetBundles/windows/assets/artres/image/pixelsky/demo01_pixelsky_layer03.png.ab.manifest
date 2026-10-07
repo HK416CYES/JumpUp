@@ -1,0 +1,22 @@
+ManifestFileVersion: 0
+CRC: 1834332463
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 56373684840cf794930414d78d0d7e0f
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 2d8df09e698f722ada1caa03d3413830
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 56373684840cf794930414d78d0d7e0f
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/image/PixelSky/demo01_PixelSky_layer03.png
+Dependencies: []

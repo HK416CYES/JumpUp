@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 4246085600
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 541e64e7a58796fd08ca3327580ea750
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 958b54fb77cc0a35b3bf79f07d0e96ea
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 541e64e7a58796fd08ca3327580ea750
+HashAppended: 0
+ClassTypes:
+- Class: 74
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/animation/Wizard/Die.anim
+Dependencies: []

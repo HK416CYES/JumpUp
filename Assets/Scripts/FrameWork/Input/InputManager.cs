@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Base;
 using UnityEngine;
 using UnityEngine.Events;
+using MyFrameWork;
 
 public class InputMgr : SingletonBase<InputMgr> {
     private bool _isStart = false;

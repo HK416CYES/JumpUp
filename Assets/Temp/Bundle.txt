@@ -1,0 +1,122 @@
+﻿assets/artres/animation/coin/coin-animation_0.controller.ab
+	Assets/ArtRes/animation/Coin/coin-animation_0.controller
+assets/artres/animation/coin/coin.anim.ab
+	Assets/ArtRes/animation/Coin/Coin.anim
+assets/artres/animation/wizard/attack.anim.ab
+	Assets/ArtRes/animation/Wizard/Attack.anim
+assets/artres/animation/wizard/die.anim.ab
+	Assets/ArtRes/animation/Wizard/Die.anim
+assets/artres/animation/wizard/hurt.anim.ab
+	Assets/ArtRes/animation/Wizard/Hurt.anim
+assets/artres/animation/wizard/idle.anim.ab
+	Assets/ArtRes/animation/Wizard/Idle.anim
+assets/artres/animation/wizard/jump.anim.ab
+	Assets/ArtRes/animation/Wizard/Jump.anim
+assets/artres/animation/wizard/lookup.anim.ab
+	Assets/ArtRes/animation/Wizard/LookUp.anim
+assets/artres/animation/wizard/run.anim.ab
+	Assets/ArtRes/animation/Wizard/Run.anim
+assets/artres/animation/wizard/wizard demo.controller.ab
+	Assets/ArtRes/animation/Wizard/Wizard Demo.controller
+assets/artres/audio/bgm.wav.ab
+	Assets/ArtRes/audio/BGM.wav
+assets/artres/audio/buyorsell.wav.ab
+	Assets/ArtRes/audio/BuyOrSell.wav
+assets/artres/audio/closeshop.wav.ab
+	Assets/ArtRes/audio/CloseShop.wav
+assets/artres/audio/getcoin.mp3.ab
+	Assets/ArtRes/audio/GetCoin.mp3
+assets/artres/audio/jump.wav.ab
+	Assets/ArtRes/audio/Jump.wav
+assets/artres/audio/land.wav.ab
+	Assets/ArtRes/audio/Land.wav
+assets/artres/audio/openshop.wav.ab
+	Assets/ArtRes/audio/OpenShop.wav
+assets/artres/audio/pause.wav.ab
+	Assets/ArtRes/audio/Pause.wav
+assets/artres/audio/stepgrass.wav.ab
+	Assets/ArtRes/audio/StepGrass.wav
+assets/artres/audio/unpause.wav.ab
+	Assets/ArtRes/audio/Unpause.wav
+assets/artres/font/方正黑体简体 sdf.asset.ab
+	Assets/ArtRes/font/方正黑体简体 SDF.asset
+assets/artres/font/方正黑体简体.ttf.ab
+	Assets/ArtRes/font/方正黑体简体.ttf
+assets/artres/image/coin/coin-animation.png.ab
+	Assets/ArtRes/image/Coin/coin-animation.png
+assets/artres/image/environment/fog smooth.png.ab
+	Assets/ArtRes/image/Environment/fog smooth.png
+assets/artres/image/environment/fog.png.ab
+	Assets/ArtRes/image/Environment/fog.png
+assets/artres/image/environment/platforms.png.ab
+	Assets/ArtRes/image/Environment/Platforms.png
+assets/artres/image/environment/rocks.png.ab
+	Assets/ArtRes/image/Environment/Rocks.png
+assets/artres/image/environment/tileset1.png.ab
+	Assets/ArtRes/image/Environment/Tileset1.png
+assets/artres/image/environment/trees.png.ab
+	Assets/ArtRes/image/Environment/Trees.png
+assets/artres/image/environment/vegetaion.png.ab
+	Assets/ArtRes/image/Environment/Vegetaion.png
+assets/artres/image/pixelsky/demo01_pixelsky_layer01.png.ab
+	Assets/ArtRes/image/PixelSky/demo01_PixelSky_layer01.png
+assets/artres/image/pixelsky/demo01_pixelsky_layer02.png.ab
+	Assets/ArtRes/image/PixelSky/demo01_PixelSky_layer02.png
+assets/artres/image/pixelsky/demo01_pixelsky_layer03.png.ab
+	Assets/ArtRes/image/PixelSky/demo01_PixelSky_layer03.png
+assets/artres/image/toast/alert.png.ab
+	Assets/ArtRes/image/Toast/alert.png
+assets/artres/image/toast/error.png.ab
+	Assets/ArtRes/image/Toast/error.png
+assets/artres/image/toast/info.png.ab
+	Assets/ArtRes/image/Toast/info.png
+assets/artres/image/toast/success.png.ab
+	Assets/ArtRes/image/Toast/success.png
+assets/artres/image/wizard/skeletal.psb.ab
+	Assets/ArtRes/image/Wizard/Skeletal.psb
+assets/artres/material/wall.physicsmaterial2d.ab
+	Assets/ArtRes/material/Wall.physicsMaterial2D
+assets/artres/prefab/buy_btn.prefab.ab
+	Assets/ArtRes/prefab/Buy_Btn.prefab
+assets/artres/prefab/coin.prefab.ab
+	Assets/ArtRes/prefab/Coin.prefab
+assets/artres/prefab/platforms_middle.prefab.ab
+	Assets/ArtRes/prefab/Platforms_Middle.prefab
+assets/artres/prefab/platform_long.prefab.ab
+	Assets/ArtRes/prefab/Platform_Long.prefab
+assets/artres/prefab/platform_short.prefab.ab
+	Assets/ArtRes/prefab/Platform_Short.prefab
+assets/artres/prefab/wavefog.prefab.ab
+	Assets/ArtRes/prefab/WaveFog.prefab
+assets/artres/prefab/wizard.prefab.ab
+	Assets/ArtRes/prefab/Wizard.prefab
+assets/artres/ui/canvas.prefab.ab
+	Assets/ArtRes/ui/Canvas.prefab
+assets/artres/ui/deadpanel.prefab.ab
+	Assets/ArtRes/ui/DeadPanel.prefab
+assets/artres/ui/defaultmessagemodel.prefab.ab
+	Assets/ArtRes/ui/DefaultMessageModel.prefab
+assets/artres/ui/eventsystem.prefab.ab
+	Assets/ArtRes/ui/EventSystem.prefab
+assets/artres/ui/noticepanel.prefab.ab
+	Assets/ArtRes/ui/NoticePanel.prefab
+assets/artres/ui/pausepanel.prefab.ab
+	Assets/ArtRes/ui/PausePanel.prefab
+assets/artres/ui/shoppanel.prefab.ab
+	Assets/ArtRes/ui/ShopPanel.prefab
+assets/artres/ui/uicamera.prefab.ab
+	Assets/ArtRes/ui/UICamera.prefab
+assets/textmesh pro/shaders/tmp_sdf.shader.ab
+	Assets/TextMesh Pro/Shaders/TMP_SDF.shader
+packages/com.unity.render-pipelines.universal/runtime/materials/sprite-lit-default.mat.ab
+	Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat
+assets/textmesh pro/resources/fonts & materials/liberationsans sdf.asset.ab
+	Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+packages/com.unity.render-pipelines.universal/shaders/2d/sprite-lit-default.shader.ab
+	Packages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Lit-Default.shader
+assets/textmesh pro/shaders/tmp_sdf-mobile.shader.ab
+	Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+assets/textmesh pro/resources/fonts & materials/liberationsans sdf - fallback.asset.ab
+	Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
+assets/textmesh pro/fonts/liberationsans.ttf.ab
+	Assets/TextMesh Pro/Fonts/LiberationSans.ttf

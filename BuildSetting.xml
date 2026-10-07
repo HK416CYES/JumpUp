@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BuildSetting ProjectName="JumpUp" BuildRoot="Assets/StreamingAssets/AssetBundles">
+    <BuildItem AssetPath="Assets/ArtRes/animation/" ResourceType="Direct" BundleType="File" Suffix=".anim|.controller"/>
+    <BuildItem AssetPath="Assets/ArtRes/audio/" ResourceType="Direct" BundleType="File" Suffix=".wav|.mp3"/>
+    <BuildItem AssetPath="Assets/ArtRes/font/" ResourceType="Direct" BundleType="File" Suffix=".asset|.ttf"/>
+    <BuildItem AssetPath="Assets/ArtRes/image/" ResourceType="Direct" BundleType="File" Suffix=".png|.psb"/>
+    <BuildItem AssetPath="Assets/ArtRes/material/" ResourceType="Direct" BundleType="File" Suffix=".physicsMaterial2D"/>
+    <BuildItem AssetPath="Assets/ArtRes/prefab/" ResourceType="Direct" BundleType="File" Suffix=".prefab"/>
+    <BuildItem AssetPath="Assets/ArtRes/ui/" ResourceType="Direct" BundleType="File" Suffix=".prefab"/>
+<!--    <BuildItem AssetPath="Assets/Lua/" ResourceType="Direct" BundleType="File" Suffix=".lua"/>-->
+    <BuildItem AssetPath="Assets/" ResourceType="Dependency" BundleType="File" Suffix=".prefab|.png|.psb|.wav|.mp3|.asset|.ttf|.mat|.shader|.controller|.anim|.physicsMaterial2D|.spriteatlas|.lua"/>
+    <BuildItem AssetPath="Assets/TextMesh Pro/" ResourceType="Dependency" BundleType="File" Suffix=".shader|.mat|.asset|.ttf"/>
+    <BuildItem AssetPath="Packages/" ResourceType="Dependency" BundleType="File" Suffix=".shader|.mat|.asset|.png|.controller"/>
+</BuildSetting>

@@ -1,0 +1,22 @@
+ManifestFileVersion: 0
+CRC: 2775485505
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: b8e384e9e042460d1b386d9cf33138c8
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 2d8df09e698f722ada1caa03d3413830
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: b8e384e9e042460d1b386d9cf33138c8
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/image/Environment/fog.png
+Dependencies: []

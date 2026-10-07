@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 1358056362
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: b0dc9a812b9c728bab27018dd03902c7
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: b0dc9a812b9c728bab27018dd03902c7
+HashAppended: 0
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/audio/GetCoin.mp3
+Dependencies: []

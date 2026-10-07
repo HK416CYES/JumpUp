@@ -4,6 +4,7 @@ using Base;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using MyFrameWork;
 
 public class SceneMgr : SingletonBase<SceneMgr> {
     private SceneMgr() { }

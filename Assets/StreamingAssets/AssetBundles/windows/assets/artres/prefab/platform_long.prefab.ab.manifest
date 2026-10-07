@@ -1,0 +1,40 @@
+ManifestFileVersion: 0
+CRC: 612977459
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 213d971e73b8c26ee3e11162538b7fc2
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 1f29f389931f2c03088a5681b59922d6
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 213d971e73b8c26ee3e11162538b7fc2
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 61
+  Script: {instanceID: 0}
+- Class: 62
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: e0c39cee13d27e043bde0722712cb603, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 212
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/prefab/Platform_Long.prefab
+Dependencies:
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/image/environment/platforms.png.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/material/wall.physicsmaterial2d.ab

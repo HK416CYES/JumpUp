@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 4252697821
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: fc6025db48fc5137ef11858cad876573
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 958b54fb77cc0a35b3bf79f07d0e96ea
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: fc6025db48fc5137ef11858cad876573
+HashAppended: 0
+ClassTypes:
+- Class: 74
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/animation/Wizard/Attack.anim
+Dependencies: []

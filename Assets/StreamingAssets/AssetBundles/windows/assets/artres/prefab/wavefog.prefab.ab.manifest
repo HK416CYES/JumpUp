@@ -1,0 +1,32 @@
+ManifestFileVersion: 0
+CRC: 1288006623
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: cd6eab348bf522e281ee9256ea7da20b
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: f596dc3e88225c4fdbede3db91308caf
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: cd6eab348bf522e281ee9256ea7da20b
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 212
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/prefab/WaveFog.prefab
+Dependencies:
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/image/environment/fog
+  smooth.png.ab

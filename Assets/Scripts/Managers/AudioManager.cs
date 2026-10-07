@@ -62,17 +62,17 @@ public class AudioManager : MonoBehaviour
         });
     }
 
-    private void LoadClip(string resName, System.Action<AudioClip> callback)
+    private void LoadClip(string assetPath, System.Action<AudioClip> callback)
     {
-        if (_clips.TryGetValue(resName, out var clip) && clip != null)
+        if (_clips.TryGetValue(assetPath, out var clip) && clip != null)
         {
             callback?.Invoke(clip);
             return;
         }
 
-        ABResMgr.Instance.LoadResAsync<AudioClip>("audio", resName, loadedClip => {
+        GameResourceManager.Instance.LoadAsync<AudioClip>(assetPath, loadedClip => {
             if (loadedClip == null) return;
-            _clips[resName] = loadedClip;
+            _clips[assetPath] = loadedClip;
             callback?.Invoke(loadedClip);
         });
     }

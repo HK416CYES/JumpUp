@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 1370217877
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: d415645b1f79eacf7d50ae070b64a9ce
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: d415645b1f79eacf7d50ae070b64a9ce
+HashAppended: 0
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/audio/Jump.wav
+Dependencies: []

@@ -114,15 +114,15 @@ namespace MyFrameWork {
                 foreach (var readyCallback in callbacks) readyCallback?.Invoke();
             }
 
-            ABResMgr.Instance.LoadResAsync<GameObject>("ui", "UICamera", res => {
+            GameResourceManager.Instance.LoadAsync<GameObject>("Assets/ArtRes/ui/UICamera.prefab", res => {
                 cameraPrefab = res;
                 CompleteOne();
             });
-            ABResMgr.Instance.LoadResAsync<GameObject>("ui", "Canvas", res => {
+            GameResourceManager.Instance.LoadAsync<GameObject>("Assets/ArtRes/ui/Canvas.prefab", res => {
                 canvasPrefab = res;
                 CompleteOne();
             });
-            ABResMgr.Instance.LoadResAsync<GameObject>("ui", "EventSystem", res => {
+            GameResourceManager.Instance.LoadAsync<GameObject>("Assets/ArtRes/ui/EventSystem.prefab", res => {
                 eventSystemPrefab = res;
                 CompleteOne();
             });
@@ -259,7 +259,7 @@ namespace MyFrameWork {
 
             _panelDic.Add(panelName, new PanelInfo<T>(callback));
 
-            ABResMgr.Instance.LoadResAsync<GameObject>("ui", panelName, (res) => {
+            GameResourceManager.Instance.LoadAsync<GameObject>($"Assets/ArtRes/ui/{panelName}.prefab", (res) => {
                 var panelInfo = _panelDic[panelName] as PanelInfo<T>;
                 if (panelInfo is null || panelInfo.IsHide) {
                     _panelDic.Remove(panelName);

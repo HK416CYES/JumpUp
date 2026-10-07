@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 1380717699
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 3f9f10cb80ff1b19ab85c844f0c92b84
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 3f9f10cb80ff1b19ab85c844f0c92b84
+HashAppended: 0
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/audio/Unpause.wav
+Dependencies: []

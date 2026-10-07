@@ -1,0 +1,28 @@
+ManifestFileVersion: 0
+CRC: 3744391668
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 8bff039551c3542910b644a7fef08187
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 24389428d926536467a3f1ac91f2b43a
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 8bff039551c3542910b644a7fef08187
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/ui/EventSystem.prefab
+Dependencies: []

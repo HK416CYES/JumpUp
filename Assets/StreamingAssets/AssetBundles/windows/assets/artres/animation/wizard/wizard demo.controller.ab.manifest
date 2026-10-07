@@ -1,0 +1,29 @@
+ManifestFileVersion: 0
+CRC: 1168249016
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: a8a8b561afe54a76a0a417b927dd2830
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 147058da82bee871bbce28e472030442
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: a8a8b561afe54a76a0a417b927dd2830
+HashAppended: 0
+ClassTypes:
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 91
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/animation/Wizard/Wizard Demo.controller
+Dependencies:
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/animation/wizard/attack.anim.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/animation/wizard/die.anim.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/animation/wizard/hurt.anim.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/animation/wizard/idle.anim.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/animation/wizard/jump.anim.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/animation/wizard/lookup.anim.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/animation/wizard/run.anim.ab

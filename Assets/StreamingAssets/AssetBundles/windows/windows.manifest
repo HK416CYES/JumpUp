@@ -1,0 +1,237 @@
+ManifestFileVersion: 0
+CRC: 894349884
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: assets/artres/animation/coin/coin-animation_0.controller.ab
+      Dependencies:
+        Dependency_0: assets/artres/animation/coin/coin.anim.ab
+    Info_1:
+      Name: assets/artres/animation/coin/coin.anim.ab
+      Dependencies:
+        Dependency_0: assets/artres/image/coin/coin-animation.png.ab
+    Info_2:
+      Name: assets/artres/animation/wizard/attack.anim.ab
+      Dependencies: {}
+    Info_3:
+      Name: assets/artres/animation/wizard/die.anim.ab
+      Dependencies: {}
+    Info_4:
+      Name: assets/artres/animation/wizard/hurt.anim.ab
+      Dependencies: {}
+    Info_5:
+      Name: assets/artres/animation/wizard/idle.anim.ab
+      Dependencies: {}
+    Info_6:
+      Name: assets/artres/animation/wizard/jump.anim.ab
+      Dependencies: {}
+    Info_7:
+      Name: assets/artres/animation/wizard/lookup.anim.ab
+      Dependencies: {}
+    Info_8:
+      Name: assets/artres/animation/wizard/run.anim.ab
+      Dependencies: {}
+    Info_9:
+      Name: assets/artres/animation/wizard/wizard demo.controller.ab
+      Dependencies:
+        Dependency_0: assets/artres/animation/wizard/attack.anim.ab
+        Dependency_1: assets/artres/animation/wizard/die.anim.ab
+        Dependency_2: assets/artres/animation/wizard/hurt.anim.ab
+        Dependency_3: assets/artres/animation/wizard/idle.anim.ab
+        Dependency_4: assets/artres/animation/wizard/jump.anim.ab
+        Dependency_5: assets/artres/animation/wizard/lookup.anim.ab
+        Dependency_6: assets/artres/animation/wizard/run.anim.ab
+    Info_10:
+      Name: assets/artres/audio/bgm.wav.ab
+      Dependencies: {}
+    Info_11:
+      Name: assets/artres/audio/buyorsell.wav.ab
+      Dependencies: {}
+    Info_12:
+      Name: assets/artres/audio/closeshop.wav.ab
+      Dependencies: {}
+    Info_13:
+      Name: assets/artres/audio/getcoin.mp3.ab
+      Dependencies: {}
+    Info_14:
+      Name: assets/artres/audio/jump.wav.ab
+      Dependencies: {}
+    Info_15:
+      Name: assets/artres/audio/land.wav.ab
+      Dependencies: {}
+    Info_16:
+      Name: assets/artres/audio/openshop.wav.ab
+      Dependencies: {}
+    Info_17:
+      Name: assets/artres/audio/pause.wav.ab
+      Dependencies: {}
+    Info_18:
+      Name: assets/artres/audio/stepgrass.wav.ab
+      Dependencies: {}
+    Info_19:
+      Name: assets/artres/audio/unpause.wav.ab
+      Dependencies: {}
+    Info_20:
+      Name: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53.ttf.ab"
+        Dependency_1: assets/textmesh pro/shaders/tmp_sdf.shader.ab
+    Info_21:
+      Name: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53.ttf.ab"
+      Dependencies: {}
+    Info_22:
+      Name: assets/artres/image/coin/coin-animation.png.ab
+      Dependencies: {}
+    Info_23:
+      Name: assets/artres/image/environment/fog smooth.png.ab
+      Dependencies: {}
+    Info_24:
+      Name: assets/artres/image/environment/fog.png.ab
+      Dependencies: {}
+    Info_25:
+      Name: assets/artres/image/environment/platforms.png.ab
+      Dependencies: {}
+    Info_26:
+      Name: assets/artres/image/environment/rocks.png.ab
+      Dependencies: {}
+    Info_27:
+      Name: assets/artres/image/environment/tileset1.png.ab
+      Dependencies: {}
+    Info_28:
+      Name: assets/artres/image/environment/trees.png.ab
+      Dependencies: {}
+    Info_29:
+      Name: assets/artres/image/environment/vegetaion.png.ab
+      Dependencies: {}
+    Info_30:
+      Name: assets/artres/image/pixelsky/demo01_pixelsky_layer01.png.ab
+      Dependencies: {}
+    Info_31:
+      Name: assets/artres/image/pixelsky/demo01_pixelsky_layer02.png.ab
+      Dependencies: {}
+    Info_32:
+      Name: assets/artres/image/pixelsky/demo01_pixelsky_layer03.png.ab
+      Dependencies: {}
+    Info_33:
+      Name: assets/artres/image/toast/alert.png.ab
+      Dependencies: {}
+    Info_34:
+      Name: assets/artres/image/toast/error.png.ab
+      Dependencies: {}
+    Info_35:
+      Name: assets/artres/image/toast/info.png.ab
+      Dependencies: {}
+    Info_36:
+      Name: assets/artres/image/toast/success.png.ab
+      Dependencies: {}
+    Info_37:
+      Name: assets/artres/image/wizard/skeletal.psb.ab
+      Dependencies:
+        Dependency_0: packages/com.unity.render-pipelines.universal/runtime/materials/sprite-lit-default.mat.ab
+    Info_38:
+      Name: assets/artres/material/wall.physicsmaterial2d.ab
+      Dependencies: {}
+    Info_39:
+      Name: assets/artres/prefab/buy_btn.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+        Dependency_1: assets/artres/image/coin/coin-animation.png.ab
+    Info_40:
+      Name: assets/artres/prefab/coin.prefab.ab
+      Dependencies:
+        Dependency_0: assets/artres/animation/coin/coin-animation_0.controller.ab
+        Dependency_1: assets/artres/image/coin/coin-animation.png.ab
+    Info_41:
+      Name: assets/artres/prefab/platforms_middle.prefab.ab
+      Dependencies:
+        Dependency_0: assets/artres/image/environment/platforms.png.ab
+        Dependency_1: assets/artres/material/wall.physicsmaterial2d.ab
+    Info_42:
+      Name: assets/artres/prefab/platform_long.prefab.ab
+      Dependencies:
+        Dependency_0: assets/artres/image/environment/platforms.png.ab
+        Dependency_1: assets/artres/material/wall.physicsmaterial2d.ab
+    Info_43:
+      Name: assets/artres/prefab/platform_short.prefab.ab
+      Dependencies:
+        Dependency_0: assets/artres/image/environment/platforms.png.ab
+        Dependency_1: assets/artres/material/wall.physicsmaterial2d.ab
+    Info_44:
+      Name: assets/artres/prefab/wavefog.prefab.ab
+      Dependencies:
+        Dependency_0: assets/artres/image/environment/fog smooth.png.ab
+    Info_45:
+      Name: assets/artres/prefab/wizard.prefab.ab
+      Dependencies:
+        Dependency_0: assets/artres/animation/wizard/wizard demo.controller.ab
+        Dependency_1: assets/artres/image/wizard/skeletal.psb.ab
+    Info_46:
+      Name: assets/artres/ui/canvas.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+        Dependency_1: assets/artres/image/coin/coin-animation.png.ab
+        Dependency_2: assets/artres/image/environment/fog.png.ab
+        Dependency_3: assets/artres/ui/defaultmessagemodel.prefab.ab
+        Dependency_4: assets/textmesh pro/resources/fonts & materials/liberationsans
+          sdf.asset.ab
+    Info_47:
+      Name: assets/artres/ui/deadpanel.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+    Info_48:
+      Name: assets/artres/ui/defaultmessagemodel.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+        Dependency_1: assets/artres/image/toast/alert.png.ab
+        Dependency_2: assets/artres/image/toast/error.png.ab
+        Dependency_3: assets/artres/image/toast/info.png.ab
+        Dependency_4: assets/artres/image/toast/success.png.ab
+    Info_49:
+      Name: assets/artres/ui/eventsystem.prefab.ab
+      Dependencies: {}
+    Info_50:
+      Name: assets/artres/ui/noticepanel.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+        Dependency_1: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53.ttf.ab"
+    Info_51:
+      Name: assets/artres/ui/pausepanel.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+    Info_52:
+      Name: assets/artres/ui/shoppanel.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+        Dependency_1: assets/artres/image/coin/coin-animation.png.ab
+    Info_53:
+      Name: assets/artres/ui/uicamera.prefab.ab
+      Dependencies: {}
+    Info_54:
+      Name: assets/textmesh pro/shaders/tmp_sdf.shader.ab
+      Dependencies: {}
+    Info_55:
+      Name: packages/com.unity.render-pipelines.universal/runtime/materials/sprite-lit-default.mat.ab
+      Dependencies:
+        Dependency_0: packages/com.unity.render-pipelines.universal/shaders/2d/sprite-lit-default.shader.ab
+    Info_56:
+      Name: assets/textmesh pro/resources/fonts & materials/liberationsans sdf.asset.ab
+      Dependencies:
+        Dependency_0: assets/textmesh pro/shaders/tmp_sdf-mobile.shader.ab
+        Dependency_1: assets/textmesh pro/resources/fonts & materials/liberationsans
+          sdf - fallback.asset.ab
+        Dependency_2: assets/textmesh pro/fonts/liberationsans.ttf.ab
+    Info_57:
+      Name: packages/com.unity.render-pipelines.universal/shaders/2d/sprite-lit-default.shader.ab
+      Dependencies: {}
+    Info_58:
+      Name: assets/textmesh pro/shaders/tmp_sdf-mobile.shader.ab
+      Dependencies: {}
+    Info_59:
+      Name: assets/textmesh pro/resources/fonts & materials/liberationsans sdf -
+        fallback.asset.ab
+      Dependencies:
+        Dependency_0: assets/textmesh pro/shaders/tmp_sdf-mobile.shader.ab
+        Dependency_1: assets/textmesh pro/fonts/liberationsans.ttf.ab
+    Info_60:
+      Name: assets/textmesh pro/fonts/liberationsans.ttf.ab
+      Dependencies: {}

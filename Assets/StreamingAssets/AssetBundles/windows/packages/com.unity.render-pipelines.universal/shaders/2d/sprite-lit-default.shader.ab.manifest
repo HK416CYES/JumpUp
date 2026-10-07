@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 1246978671
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 28caab490875b0d8da7381ed85eeb640
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 0df1dec30b5d061d422d3e6493d27647
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 28caab490875b0d8da7381ed85eeb640
+HashAppended: 0
+ClassTypes:
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Packages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Lit-Default.shader
+Dependencies: []

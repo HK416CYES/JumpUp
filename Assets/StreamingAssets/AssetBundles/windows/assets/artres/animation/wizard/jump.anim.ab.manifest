@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 3760892168
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: a544dc6775e698dd08eced087c79182b
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 958b54fb77cc0a35b3bf79f07d0e96ea
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: a544dc6775e698dd08eced087c79182b
+HashAppended: 0
+ClassTypes:
+- Class: 74
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/animation/Wizard/Jump.anim
+Dependencies: []

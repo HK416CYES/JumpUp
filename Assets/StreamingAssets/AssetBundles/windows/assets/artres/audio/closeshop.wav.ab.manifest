@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 3897579929
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 9960c4aeadc6f56076da3229eecbd193
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 9960c4aeadc6f56076da3229eecbd193
+HashAppended: 0
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/audio/CloseShop.wav
+Dependencies: []

@@ -1,0 +1,23 @@
+ManifestFileVersion: 0
+CRC: 1996322935
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: e3f818afbe87188e0d481b16bb117153
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 028d2aededb979eea1287d9d3e5aab98
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: e3f818afbe87188e0d481b16bb117153
+HashAppended: 0
+ClassTypes:
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/animation/Coin/Coin.anim
+Dependencies:
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/image/coin/coin-animation.png.ab

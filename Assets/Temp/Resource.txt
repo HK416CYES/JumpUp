@@ -1,0 +1,61 @@
+﻿0	Assets/ArtRes/animation/Coin/Coin.anim
+1	Assets/ArtRes/animation/Coin/coin-animation_0.controller
+2	Assets/ArtRes/animation/Wizard/Attack.anim
+3	Assets/ArtRes/animation/Wizard/Die.anim
+4	Assets/ArtRes/animation/Wizard/Hurt.anim
+5	Assets/ArtRes/animation/Wizard/Idle.anim
+6	Assets/ArtRes/animation/Wizard/Jump.anim
+7	Assets/ArtRes/animation/Wizard/LookUp.anim
+8	Assets/ArtRes/animation/Wizard/Run.anim
+9	Assets/ArtRes/animation/Wizard/Wizard Demo.controller
+10	Assets/ArtRes/audio/BGM.wav
+11	Assets/ArtRes/audio/BuyOrSell.wav
+12	Assets/ArtRes/audio/CloseShop.wav
+13	Assets/ArtRes/audio/GetCoin.mp3
+14	Assets/ArtRes/audio/Jump.wav
+15	Assets/ArtRes/audio/Land.wav
+16	Assets/ArtRes/audio/OpenShop.wav
+17	Assets/ArtRes/audio/Pause.wav
+18	Assets/ArtRes/audio/StepGrass.wav
+19	Assets/ArtRes/audio/Unpause.wav
+20	Assets/ArtRes/font/方正黑体简体 SDF.asset
+21	Assets/ArtRes/font/方正黑体简体.ttf
+22	Assets/ArtRes/image/Coin/coin-animation.png
+23	Assets/ArtRes/image/Environment/fog smooth.png
+24	Assets/ArtRes/image/Environment/fog.png
+25	Assets/ArtRes/image/Environment/Platforms.png
+26	Assets/ArtRes/image/Environment/Rocks.png
+27	Assets/ArtRes/image/Environment/Tileset1.png
+28	Assets/ArtRes/image/Environment/Trees.png
+29	Assets/ArtRes/image/Environment/Vegetaion.png
+30	Assets/ArtRes/image/PixelSky/demo01_PixelSky_layer01.png
+31	Assets/ArtRes/image/PixelSky/demo01_PixelSky_layer02.png
+32	Assets/ArtRes/image/PixelSky/demo01_PixelSky_layer03.png
+33	Assets/ArtRes/image/Toast/alert.png
+34	Assets/ArtRes/image/Toast/error.png
+35	Assets/ArtRes/image/Toast/info.png
+36	Assets/ArtRes/image/Toast/success.png
+37	Assets/ArtRes/image/Wizard/Skeletal.psb
+38	Assets/ArtRes/material/Wall.physicsMaterial2D
+39	Assets/ArtRes/prefab/Buy_Btn.prefab
+40	Assets/ArtRes/prefab/Coin.prefab
+41	Assets/ArtRes/prefab/Platform_Long.prefab
+42	Assets/ArtRes/prefab/Platform_Short.prefab
+43	Assets/ArtRes/prefab/Platforms_Middle.prefab
+44	Assets/ArtRes/prefab/WaveFog.prefab
+45	Assets/ArtRes/prefab/Wizard.prefab
+46	Assets/ArtRes/ui/Canvas.prefab
+47	Assets/ArtRes/ui/DeadPanel.prefab
+48	Assets/ArtRes/ui/DefaultMessageModel.prefab
+49	Assets/ArtRes/ui/EventSystem.prefab
+50	Assets/ArtRes/ui/NoticePanel.prefab
+51	Assets/ArtRes/ui/PausePanel.prefab
+52	Assets/ArtRes/ui/ShopPanel.prefab
+53	Assets/ArtRes/ui/UICamera.prefab
+54	Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+55	Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
+56	Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+57	Assets/TextMesh Pro/Shaders/TMP_SDF.shader
+58	Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+59	Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat
+60	Packages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Lit-Default.shader

@@ -58,7 +58,7 @@ public class PlatformCreateManager : MonoBehaviour
             var resourceName = platformPrefabs[index].platformObject == null
                 ? platformPrefabs[index].platformName
                 : platformPrefabs[index].platformObject.name;
-            ABResMgr.Instance.LoadResAsync<GameObject>("prefab", resourceName, prefab =>
+            GameResourceManager.Instance.LoadAsync<GameObject>($"Assets/ArtRes/prefab/{resourceName}.prefab", prefab =>
             {
                 if (prefab != null) platformPrefabs[index].platformObject = prefab;
                 CompleteOne();
@@ -66,7 +66,7 @@ public class PlatformCreateManager : MonoBehaviour
         }
 
         var coinName = coinObject == null ? "Coin" : coinObject.name;
-        ABResMgr.Instance.LoadResAsync<GameObject>("prefab", coinName, prefab =>
+        GameResourceManager.Instance.LoadAsync<GameObject>($"Assets/ArtRes/prefab/{coinName}.prefab", prefab =>
         {
             if (prefab != null) coinObject = prefab;
             CompleteOne();
