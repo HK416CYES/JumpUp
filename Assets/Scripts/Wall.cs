@@ -1,14 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
-public class Wall : MonoBehaviour
+public class Wall : LuaBehaviourAdapter
 {
-    public bool isLeft = false;
+    public bool isLeft;
     public float force = 10;
-
-    private void Update()
-    {
-        transform.position = new Vector2(transform.position.x, PlayerController.Instance.transform.position.y);
-    }
+    private void Awake() { BindLua("gameplay.Wall"); LuaCall("Awake"); }
+    private void Update() => LuaCall("Update");
 }

@@ -1,28 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class DieTrigger : MonoBehaviour
+public class DieTrigger : LuaBehaviourAdapter
 {
     public static DieTrigger Instance { get; set; }
-
-    private void Awake()
-    {
-        Instance = this;
-    }
-
-    /// <summary>
-    /// 玩家死亡检测
-    /// </summary>
-    /// <param name="collision"></param>
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-        {
-            Debug.Log("玩家死亡");
-            MyFrameWork.UIManager.Instance.ShowPanel<DeadPanel>(E_UILayer.Top); // 显示死亡面板
-            GameManager.Instance.Pause(); // 暂停游戏
-        }
-    }
+    private void Awake() { Instance = this; BindLua("gameplay.DieTrigger"); LuaCall("Awake"); }
+    private void OnTriggerEnter2D(Collider2D collision) => LuaCall("OnTriggerEnter2D", collision);
+    protected override void OnDestroy() { if (Instance == this) Instance = null; base.OnDestroy(); }
 }

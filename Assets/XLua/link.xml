@@ -1,0 +1,18 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="LuaGameBridge" preserve="all" />
+    <type fullname="LuaBehaviourAdapter" preserve="all" />
+    <type fullname="GameManager" preserve="all" />
+    <type fullname="PlayerController" preserve="all" />
+    <type fullname="PlatformCreateManager" preserve="all" />
+    <type fullname="Platform" preserve="all" />
+    <type fullname="Coin" preserve="all" />
+    <type fullname="DieTrigger" preserve="all" />
+    <type fullname="Wall" preserve="all" />
+    <type fullname="ShopButton" preserve="all" />
+    <type fullname="AudioManager" preserve="all" />
+    <type fullname="CaremaController" preserve="all" />
+    <type fullname="FogController" preserve="all" />
+    <type fullname="ScreenManager" preserve="all" />
+  </assembly>
+</linker>

@@ -7,6 +7,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
+using RuntimeDiagnosticsToolkit;
 using Object = UnityEngine.Object;
 
 public enum E_UILayer {
@@ -148,16 +149,28 @@ namespace MyFrameWork {
                     button.onClick.AddListener(ShowShop);
                     break;
                 }
+
+            RuntimeDiagnostics.Log("HUD", $"Canvas bound: height={_heightText != null}, maxHeight={_maxHistoryHeightText != null}, coins={_coinsText != null}, fog={_fog != null}");
         }
 
         public void RefreshGameHud() {
-            if (!_isInitialized) return;
+            if (!_isInitialized) {
+                RuntimeDiagnostics.LogThrottled("HUD.NotInitialized", 1f, "HUD", "Refresh skipped: UI root has not initialized.");
+                return;
+            }
 
             if (_coinsText != null && GameManager.Instance != null)
                 _coinsText.text = GameManager.Instance.coins.ToString();
 
+            RuntimeDiagnostics.LogThrottled(
+                "HUD.State", 1f, "HUD",
+                $"coins={(GameManager.Instance != null ? GameManager.Instance.coins : -1)}, coinText={_coinsText != null}, player={PlayerController.Instance != null}, heightText={_heightText != null}, maxText={_maxHistoryHeightText != null}");
+
             var player = PlayerController.Instance;
-            if (player == null || _heightText == null || _maxHistoryHeightText == null) return;
+            if (player == null || _heightText == null || _maxHistoryHeightText == null) {
+                RuntimeDiagnostics.LogThrottled("HUD.MissingReference", 1f, "HUD", "Refresh skipped: Player or HUD text binding is missing.");
+                return;
+            }
 
             if (!_hasHeightBaseline) {
                 _idleHeight = player.transform.position.y;
@@ -166,18 +179,21 @@ namespace MyFrameWork {
                 _maxHistoryHeightText.text = _maxHistoryHeight.ToString("F0");
                 _historyHeightNoticed = _maxHistoryHeight < 0.1f;
                 _hasHeightBaseline = true;
+                RuntimeDiagnostics.Log("HUD", $"Height baseline={_idleHeight:F2}, savedMax={_maxHistoryHeight:F2}");
             }
 
             var playerHeight = player.transform.position.y - _idleHeight;
             if (playerHeight > _maxHeight) {
                 _maxHeight = playerHeight;
                 _heightText.text = _maxHeight.ToString("F0");
+                RuntimeDiagnostics.Log("HUD", $"Current height updated={_maxHeight:F2}, playerY={player.transform.position.y:F2}");
             }
 
             if (playerHeight <= _maxHistoryHeight) return;
 
             _maxHistoryHeight = playerHeight;
             _maxHistoryHeightText.text = _maxHistoryHeight.ToString("F0");
+            RuntimeDiagnostics.Log("HUD", $"Historical height updated={_maxHistoryHeight:F2}");
             PlayerPrefs.SetFloat("MaxHistoryHeight", _maxHistoryHeight);
             PlayerPrefs.Save();
             if (_historyHeightNoticed) return;

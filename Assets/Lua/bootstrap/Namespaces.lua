@@ -1,0 +1,20 @@
+-- Centralized aliases. Gameplay modules depend on this file instead of creating globals ad hoc.
+Unity = CS.UnityEngine
+UI = CS.UnityEngine.UI
+TMP = CS.TMPro
+GameObject = Unity.GameObject
+Transform = Unity.Transform
+Vector2 = Unity.Vector2
+Vector3 = Unity.Vector3
+Quaternion = Unity.Quaternion
+Time = Unity.Time
+Input = Unity.Input
+KeyCode = Unity.KeyCode
+Random = Unity.Random
+Mathf = Unity.Mathf
+PlayerPrefs = Unity.PlayerPrefs
+Screen = Unity.Screen
+Application = Unity.Application
+SceneManager = CS.UnityEngine.SceneManagement.SceneManager
+GameBridge = CS.LuaGameBridge
+return { }

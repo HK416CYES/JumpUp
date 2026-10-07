@@ -1,12 +1,6 @@
-public class DeadPanel : BasePanel
+public class DeadPanel : LuaPanelAdapter
 {
-    public override void ShowMe() { }
-
-    public override void HideMe() { }
-
-    protected override void ClickBtn(string btnName)
-    {
-        if (btnName == "Restart_Btn") GameManager.Instance.Btn_RestartGame();
-        else if (btnName == "Quit_Btn") GameManager.Instance.Btn_QuitGame();
-    }
+    protected override string LuaPanelModule => "ui.panels.DeadPanel";
+    public override void ShowMe() => Call("ShowMe");
+    public override void HideMe() => Call("HideMe");
 }
