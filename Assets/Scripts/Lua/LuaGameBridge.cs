@@ -2,15 +2,23 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections.Generic;
+using UnityEngine.UI;
 using RuntimeDiagnosticsToolkit;
 
 /// <summary>Small non-generic surface used by Lua for framework services that expose generic C# APIs.</summary>
 public static class LuaGameBridge
 {
+    private const string NoticeNoAgainKey = "NoticeNoAgain";
+    private const string ScreenWidthKey = "ScreenWidth";
+    private const string ScreenHeightKey = "ScreenHeight";
+    private const string ScreenModeKey = "ScreenMode";
+
     public static void ShowNotice() => MyFrameWork.UIManager.Instance.ShowPanel<NoticePanel>(E_UILayer.System);
     public static void HideNotice() => MyFrameWork.UIManager.Instance.HidePanel<NoticePanel>();
     public static void EnsureUiThenShowNotice() => MyFrameWork.UIManager.Instance.EnsureInitialized(() => {
-        if (PlayerPrefs.GetInt("NoticeNoAgain", 0) == 0) ShowNotice();
+        var suppress = GetNoticeNoAgain();
+        RuntimeDiagnostics.Log("Persistence", "Notice startup decision: suppress=" + suppress);
+        if (!suppress) ShowNotice();
     });
     public static void ShowPause() => MyFrameWork.UIManager.Instance.ShowPanel<PausePanel>(E_UILayer.Top);
     public static void ShowDead() => MyFrameWork.UIManager.Instance.ShowPanel<DeadPanel>(E_UILayer.Top);
@@ -18,6 +26,11 @@ public static class LuaGameBridge
     public static void HideDead() => MyFrameWork.UIManager.Instance.HidePanel<DeadPanel>(true);
     public static void HideShop() => MyFrameWork.UIManager.Instance.HideShop();
     public static bool IsPauseVisible() => MyFrameWork.UIManager.Instance.IsPanelVisible<PausePanel>();
+    public static void PrepareGameplayRestart() {
+        MyFrameWork.UIManager.Instance.ResetCurrentRunHeight();
+        ObjectPool.PoolManager.Instance.ClearGameObjectPoolsForSceneRestart();
+        RuntimeDiagnostics.Log("Restart", "Cleared runtime object pools and reset current-round HUD height.");
+    }
     public static void RestartScene() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     public static void Quit() {
 #if UNITY_EDITOR
@@ -45,6 +58,40 @@ public static class LuaGameBridge
         dropdown.AddOptions(new List<string>(options));
         dropdown.RefreshShownValue();
     }
+    public static bool GetNoticeNoAgain() => PlayerPrefs.GetInt(NoticeNoAgainKey, 0) == 1;
+    public static void SaveNoticeNoAgain(bool suppress) {
+        PlayerPrefs.SetInt(NoticeNoAgainKey, suppress ? 1 : 0);
+        PlayerPrefs.Save();
+        RuntimeDiagnostics.Log("Persistence", "Saved NoticeNoAgain=" + (suppress ? 1 : 0));
+    }
+    public static bool HasDisplaySettings() =>
+        PlayerPrefs.HasKey(ScreenWidthKey) && PlayerPrefs.HasKey(ScreenHeightKey) && PlayerPrefs.HasKey(ScreenModeKey);
+    public static int GetSavedScreenWidth() => PlayerPrefs.GetInt(ScreenWidthKey);
+    public static int GetSavedScreenHeight() => PlayerPrefs.GetInt(ScreenHeightKey);
+    public static int GetSavedScreenMode() => PlayerPrefs.GetInt(ScreenModeKey);
+    public static void SaveDisplaySettings(int width, int height, int mode) {
+        PlayerPrefs.SetInt(ScreenWidthKey, width);
+        PlayerPrefs.SetInt(ScreenHeightKey, height);
+        PlayerPrefs.SetInt(ScreenModeKey, mode);
+        PlayerPrefs.Save();
+        RuntimeDiagnostics.Log("Persistence", $"Saved display settings: {width}x{height}, mode={mode}");
+    }
+    public static void ClearDisplaySettings() {
+        PlayerPrefs.DeleteKey(ScreenWidthKey);
+        PlayerPrefs.DeleteKey(ScreenHeightKey);
+        PlayerPrefs.DeleteKey(ScreenModeKey);
+        PlayerPrefs.Save();
+        RuntimeDiagnostics.Log("Persistence", "Cleared display settings.");
+    }
+    public static void ClearAllPersistentData() {
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
+        MyFrameWork.UIManager.Instance.ResetMaxHistoryHeight();
+        RuntimeDiagnostics.Log("Persistence", "Cleared all PlayerPrefs data.");
+    }
+    // XLua cannot infer C# generic method arguments from Lua's typeof(T) value.
+    public static Toggle GetToggle(BasePanel panel, string controlName) =>
+        panel == null ? null : panel.GetControl<Toggle>(controlName);
     public static bool IsGroundAt(Transform first, Transform second) {
         var layer = LayerMask.GetMask("Ground");
         return Physics2D.OverlapCircle(first.position, .2f, layer) != null ||

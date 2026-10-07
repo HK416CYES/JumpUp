@@ -16,9 +16,14 @@ function GameManager:Update()
 end
 function GameManager:Pause(audio) if audio then GameBridge.PauseAudio(true); GameBridge.PlaySound(CS.AudioConfig.PauseGame) end; Time.timeScale = 0 end
 function GameManager:Resume(audio) if audio then GameBridge.PauseAudio(false); GameBridge.PlaySound(CS.AudioConfig.UnpauseGame) end; Time.timeScale = 1 end
-function GameManager:PlayerPrefsReset_Editor() PlayerPrefs.DeleteAll(); GameBridge.ResetMaxHistoryHeight(); PlayerPrefs.Save() end
+function GameManager:PlayerPrefsReset_Editor() GameBridge.ClearAllPersistentData() end
 function GameManager:AddCoin(value) self.cs.coins = self.cs.coins + value; GameBridge.Trace('Coin', 'AddCoin value='..value..' total='..self.cs.coins) end
-function GameManager:Btn_RestartGame() GameBridge.HideDead(); self:Resume(true); GameBridge.RestartScene() end
+function GameManager:Btn_RestartGame()
+    GameBridge.HideDead()
+    GameBridge.PrepareGameplayRestart()
+    self:Resume(true)
+    GameBridge.RestartScene()
+end
 function GameManager:Btn_QuitGame() GameBridge.Quit() end
 function GameManager:Btn_ResumeGame() self:Resume(true); GameBridge.HidePause() end
 function GameManager:ExportState() return { coins = self.cs.coins, doubleCoin = self.cs.isDoubleCoinEnabled, scale = Time.timeScale } end

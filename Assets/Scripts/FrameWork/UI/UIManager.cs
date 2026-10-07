@@ -208,6 +208,16 @@ namespace MyFrameWork {
             if (_maxHistoryHeightText != null) _maxHistoryHeightText.text = "0";
         }
 
+        /// <summary>Resets only the current round's height; persistent history is intentionally retained.</summary>
+        public void ResetCurrentRunHeight() {
+            _idleHeight = 0f;
+            _maxHeight = 0f;
+            _hasHeightBaseline = false;
+            _historyHeightNoticed = false;
+            if (_heightText != null) _heightText.text = "0";
+            RuntimeDiagnostics.Log("HUD", "Current round height reset; a new baseline will be captured after scene load.");
+        }
+
         public void SetFogAlpha(float alpha) {
             if (_fog == null) return;
             _fog.color = new Color(1f, 1f, 1f, Mathf.Clamp01(alpha));

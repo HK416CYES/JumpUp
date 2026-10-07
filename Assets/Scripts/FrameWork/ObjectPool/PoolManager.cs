@@ -100,6 +100,19 @@ namespace ObjectPool {
         public void PushUsedList(GameObject obj) {
             if (obj != null && !usedList.Contains(obj)) usedList.Add(obj);
         }
+
+        /// <summary>Destroys every GameObject owned by this pool, including checked-out objects detached from PoolRoot.</summary>
+        public void ClearGameObjects() {
+            var objects = new HashSet<GameObject>();
+            foreach (var obj in dataStack) if (obj != null) objects.Add(obj);
+            foreach (var obj in usedList) if (obj != null) objects.Add(obj);
+            foreach (var obj in objects) Object.Destroy(obj);
+
+            dataStack.Clear();
+            usedList.Clear();
+            if (rootObj != null) Object.Destroy(rootObj);
+            rootObj = null;
+        }
     }
 
     public abstract class PoolObjectBase { }
@@ -285,6 +298,18 @@ namespace ObjectPool {
         public void ClearPool() {
             _poolDic.Clear();
             _poolObjectDic.Clear();
+            _poolRoot = null;
+        }
+
+        /// <summary>
+        /// Clears scene-object pools before a gameplay scene restart. Checked-out objects
+        /// can otherwise survive below the DontDestroyOnLoad pool root and overlap the
+        /// freshly loaded scene's authored platforms.
+        /// </summary>
+        public void ClearGameObjectPoolsForSceneRestart() {
+            foreach (var pool in _poolDic.Values) pool.ClearGameObjects();
+            _poolDic.Clear();
+            if (_poolRoot != null) Object.Destroy(_poolRoot);
             _poolRoot = null;
         }
     }

@@ -16,15 +16,15 @@ function ScreenManager:InitializeOptions()
 end
 function ScreenManager:Btn_Apply()
     local res=self.resolutions[self.cs.resolutionDropdown.value]; local mode=self.modes[self.cs.screenModeDropdown.value+1]
-    Screen.SetResolution(res.width,res.height,mode); PlayerPrefs.SetInt('ScreenWidth',res.width); PlayerPrefs.SetInt('ScreenHeight',res.height); PlayerPrefs.SetInt('ScreenMode',self.cs.screenModeDropdown.value); PlayerPrefs.Save()
+    Screen.SetResolution(res.width,res.height,mode); GameBridge.SaveDisplaySettings(res.width,res.height,self.cs.screenModeDropdown.value)
 end
-function ScreenManager:Btn_Reset() PlayerPrefs.DeleteKey('ScreenWidth'); PlayerPrefs.DeleteKey('ScreenHeight'); PlayerPrefs.DeleteKey('ScreenMode'); self:InitializeOptions() end
+function ScreenManager:Btn_Reset() GameBridge.ClearDisplaySettings(); self:InitializeOptions() end
 function ScreenManager:DropDown_ScreenModeChange()
     local full=self.cs.screenModeDropdown.value==1
     if self.cs.BlackMask then self.cs.BlackMask:SetActive(full) end
     self.cs.resolutionDropdown.enabled=not full
 end
 function ScreenManager:LoadPlayerSettings()
-    if PlayerPrefs.HasKey('ScreenWidth') and PlayerPrefs.HasKey('ScreenHeight') and PlayerPrefs.HasKey('ScreenMode') then Screen.SetResolution(PlayerPrefs.GetInt('ScreenWidth'),PlayerPrefs.GetInt('ScreenHeight'),self.modes[PlayerPrefs.GetInt('ScreenMode')+1]) end
+    if GameBridge.HasDisplaySettings() then Screen.SetResolution(GameBridge.GetSavedScreenWidth(),GameBridge.GetSavedScreenHeight(),self.modes[GameBridge.GetSavedScreenMode()+1]) end
 end
 return ScreenManager
