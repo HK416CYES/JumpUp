@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 795006594
+CRC: 3763790009
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: df060cafaaa40e304f81fa2fd7c6ed90
+    Hash: b705e242efa3e57e6a289070dd45d3e5
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 8e1179a969a72f30d4cfa4322a09e290
+    Hash: 5b3749ef4d8b312ea3f692af8e88971a
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: df060cafaaa40e304f81fa2fd7c6ed90
+    Hash: b705e242efa3e57e6a289070dd45d3e5
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -32,6 +32,8 @@ ClassTypes:
   Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 047150937eb6f53448d784aab5360021, type: 3}
 - Class: 115
   Script: {instanceID: 0}
 - Class: 128
@@ -42,7 +44,13 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 224
   Script: {instanceID: 0}
+- Class: 225
+  Script: {instanceID: 0}
 SerializeReferenceClassIdentifiers:
+- AssemblyName: Assembly-CSharp
+  ClassName: LuaUIButtonBinding
+- AssemblyName: Assembly-CSharp
+  ClassName: UIFramework.Window.WindowProperties
 - AssemblyName: Unity.TextMeshPro
   ClassName: TMPro.VertexGradient
 - AssemblyName: UnityEngine.CoreModule

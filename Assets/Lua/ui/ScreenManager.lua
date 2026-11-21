@@ -1,10 +1,7 @@
 local ScreenManager=Class('ScreenManager')
 function ScreenManager:ctor(cs) self.cs=cs; self.modes={Unity.FullScreenMode.ExclusiveFullScreen,Unity.FullScreenMode.FullScreenWindow,Unity.FullScreenMode.Windowed} end
 function ScreenManager:Awake()
-    if not self.cs.resolutionDropdown or not self.cs.screenModeDropdown then
-        local dropdowns=self.cs:GetComponentsInChildren(typeof(TMP.TMP_Dropdown),true)
-        for i=0,dropdowns.Length-1 do if dropdowns[i].name=='Resolution_Dropdown' then self.cs.resolutionDropdown=dropdowns[i] elseif dropdowns[i].name=='ScreenMode_Dropdown' then self.cs.screenModeDropdown=dropdowns[i] end end
-    end
+    assert(self.cs.resolutionDropdown and self.cs.screenModeDropdown, 'Missing serialized screen dropdowns')
 end
 function ScreenManager:Start() self:InitializeOptions(); self:LoadPlayerSettings() end
 function ScreenManager:InitializeOptions()
@@ -27,4 +24,6 @@ end
 function ScreenManager:LoadPlayerSettings()
     if GameBridge.HasDisplaySettings() then Screen.SetResolution(GameBridge.GetSavedScreenWidth(),GameBridge.GetSavedScreenHeight(),self.modes[GameBridge.GetSavedScreenMode()+1]) end
 end
+function ScreenManager:ExportState() return {} end
+function ScreenManager:AfterReload(s) self.resolutions=Screen.resolutions end
 return ScreenManager

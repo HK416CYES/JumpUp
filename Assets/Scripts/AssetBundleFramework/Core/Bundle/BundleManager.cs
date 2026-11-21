@@ -36,14 +36,10 @@ namespace AssetBundleFramework.Core.Bundle {
             offset = offest;
 
             var assetBundleManifestFile = getFileCallback(platform);
-            var manifestAssetBundle = AssetBundle.LoadFromFile(assetBundleManifestFile, 0, offset);
-            if (manifestAssetBundle == null)
-                throw new Exception($"{nameof(BundleManager)}.{nameof(Initialize)}() failed to load manifest bundle: {assetBundleManifestFile}");
+            var manifestAssetBundle = AssetBundle.LoadFromFile(assetBundleManifestFile);
             var objs = manifestAssetBundle.LoadAllAssets();
             if (objs.Length == 0) throw new Exception($"{nameof(BundleManager)}.{nameof(Initialize)}() AssetBundleManifest load failed");
             m_AssetBundleManifest = objs[0] as AssetBundleManifest;
-            if (m_AssetBundleManifest == null)
-                throw new Exception($"{nameof(BundleManager)}.{nameof(Initialize)}() AssetBundleManifest asset is missing");
         }
 
         /// <summary>

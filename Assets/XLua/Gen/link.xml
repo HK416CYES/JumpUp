@@ -3,12 +3,96 @@
 <linker>
 
 	<assembly fullname="Assembly-CSharp">
-	    <type fullname="Tutorial.BaseClass" preserve="all"/>
+	    <type fullname="LuaGameBridge" preserve="all"/>
+		<type fullname="GameManager" preserve="all"/>
+		<type fullname="PlayerController" preserve="all"/>
+		<type fullname="PlatformCreateManager" preserve="all"/>
+		<type fullname="Platform" preserve="all"/>
+		<type fullname="Coin" preserve="all"/>
+		<type fullname="DieTrigger" preserve="all"/>
+		<type fullname="Wall" preserve="all"/>
+		<type fullname="ShopButton" preserve="all"/>
+		<type fullname="AudioManager" preserve="all"/>
+		<type fullname="CaremaController" preserve="all"/>
+		<type fullname="FogController" preserve="all"/>
+		<type fullname="ScreenManager" preserve="all"/>
+		<type fullname="AudioConfig" preserve="all"/>
+		<type fullname="ShopPanel" preserve="all"/>
+		<type fullname="PausePanel" preserve="all"/>
+		<type fullname="NoticePanel" preserve="all"/>
+		<type fullname="DeadPanel" preserve="all"/>
+		<type fullname="GameResourceManager" preserve="all"/>
+		<type fullname="GameUIService" preserve="all"/>
+		<type fullname="GameHudPanel" preserve="all"/>
+		<type fullname="ToastPanel" preserve="all"/>
+		<type fullname="LuaWindowAdapter" preserve="all"/>
+		<type fullname="LuaPanelControllerAdapter" preserve="all"/>
+		<type fullname="ObjectPool.PoolManager" preserve="all"/>
+		<type fullname="UIFramework.Core.ScreenState" preserve="all"/>
+		<type fullname="Tutorial.BaseClass" preserve="all"/>
 		<type fullname="Tutorial.TestEnum" preserve="all"/>
 		<type fullname="Tutorial.DerivedClass" preserve="all"/>
 		<type fullname="Tutorial.ICalc" preserve="all"/>
 		<type fullname="Tutorial.DerivedClassExtensions" preserve="all"/>
 		<type fullname="Tutorial.DerivedClass+TestEnumInner" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="UnityEngine.CoreModule">
+	    <type fullname="UnityEngine.Transform" preserve="all"/>
+		<type fullname="UnityEngine.GameObject" preserve="all"/>
+		<type fullname="UnityEngine.Component" preserve="all"/>
+		<type fullname="UnityEngine.Vector2" preserve="all"/>
+		<type fullname="UnityEngine.Vector3" preserve="all"/>
+		<type fullname="UnityEngine.Quaternion" preserve="all"/>
+		<type fullname="UnityEngine.Mathf" preserve="all"/>
+		<type fullname="UnityEngine.Time" preserve="all"/>
+		<type fullname="UnityEngine.KeyCode" preserve="all"/>
+		<type fullname="UnityEngine.Random" preserve="all"/>
+		<type fullname="UnityEngine.LayerMask" preserve="all"/>
+		<type fullname="UnityEngine.PlayerPrefs" preserve="all"/>
+		<type fullname="UnityEngine.Screen" preserve="all"/>
+		<type fullname="UnityEngine.FullScreenMode" preserve="all"/>
+		<type fullname="UnityEngine.Color" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="UnityEngine.Physics2DModule">
+	    <type fullname="UnityEngine.Rigidbody2D" preserve="all"/>
+		<type fullname="UnityEngine.CapsuleCollider2D" preserve="all"/>
+		<type fullname="UnityEngine.Collider2D" preserve="all"/>
+		<type fullname="UnityEngine.Collision2D" preserve="all"/>
+		<type fullname="UnityEngine.Physics2D" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="UnityEngine.AnimationModule">
+	    <type fullname="UnityEngine.Animator" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="UnityEngine.AudioModule">
+	    <type fullname="UnityEngine.AudioSource" preserve="all"/>
+		<type fullname="UnityEngine.AudioClip" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="UnityEngine.InputLegacyModule">
+	    <type fullname="UnityEngine.Input" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="Unity.TextMeshPro">
+	    <type fullname="TMPro.TMP_Dropdown" preserve="all"/>
+		<type fullname="TMPro.TMP_Text" preserve="all"/>
+		<type fullname="TMPro.TextMeshProUGUI" preserve="all"/>
+		
+	</assembly>
+
+	<assembly fullname="UnityEngine.UI">
+	    <type fullname="UnityEngine.UI.Button" preserve="all"/>
+		<type fullname="UnityEngine.UI.Toggle" preserve="all"/>
+		<type fullname="UnityEngine.UI.Image" preserve="all"/>
 		
 	</assembly>
 

@@ -1,0 +1,64 @@
+ManifestFileVersion: 0
+CRC: 1247518073
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 064bcb7a14b523179c0d174cd142d802
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 05c6093667031fdb6a94e57f2db1f0a7
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 064bcb7a14b523179c0d174cd142d802
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 20
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 33ec163b25aa41909cfb62b441dd4bd9, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 9636832b834f4898a5a7201ecdf84d2c, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 97652c2ad1064ab881ca0a19383b92d3, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 6c4e05bb1c7b480e9b3a870846c8882c, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 223
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+- Class: 225
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Assembly-CSharp
+  ClassName: UIFramework.Panel.PanelPriorityLayerList
+- AssemblyName: Assembly-CSharp
+  ClassName: UIFramework.Panel.PanelPriorityLayerListEntry
+- AssemblyName: Unity.RenderPipelines.Universal.Runtime
+  ClassName: UnityEngine.Rendering.Universal.TemporalAA/Settings
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
+Assets:
+- Assets/ArtRes/ui/GameUIFrame.prefab
+Dependencies: []

@@ -44,14 +44,14 @@
 43	Assets/ArtRes/prefab/Platforms_Middle.prefab
 44	Assets/ArtRes/prefab/WaveFog.prefab
 45	Assets/ArtRes/prefab/Wizard.prefab
-46	Assets/ArtRes/ui/Canvas.prefab
-47	Assets/ArtRes/ui/DeadPanel.prefab
-48	Assets/ArtRes/ui/DefaultMessageModel.prefab
-49	Assets/ArtRes/ui/EventSystem.prefab
+46	Assets/ArtRes/ui/DeadPanel.prefab
+47	Assets/ArtRes/ui/GameHudPanel.prefab
+48	Assets/ArtRes/ui/GameUIFrame.prefab
+49	Assets/ArtRes/ui/GameUISetting.asset
 50	Assets/ArtRes/ui/NoticePanel.prefab
 51	Assets/ArtRes/ui/PausePanel.prefab
 52	Assets/ArtRes/ui/ShopPanel.prefab
-53	Assets/ArtRes/ui/UICamera.prefab
+53	Assets/ArtRes/ui/ToastPanel.prefab
 54	Assets/TextMesh Pro/Fonts/LiberationSans.ttf
 55	Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
 56	Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset

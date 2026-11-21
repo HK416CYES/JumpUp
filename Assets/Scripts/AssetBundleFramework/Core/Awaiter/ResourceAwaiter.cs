@@ -27,7 +27,7 @@ namespace AssetBundleFramework {
             this.result = result;
             var tempCallback = m_Continuation;
             m_Continuation = null;
-            tempCallback?.Invoke();
+            tempCallback.Invoke();
         }
     }
 }

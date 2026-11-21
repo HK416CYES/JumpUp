@@ -90,22 +90,22 @@ assets/artres/prefab/wavefog.prefab.ab
 	Assets/ArtRes/prefab/WaveFog.prefab
 assets/artres/prefab/wizard.prefab.ab
 	Assets/ArtRes/prefab/Wizard.prefab
-assets/artres/ui/canvas.prefab.ab
-	Assets/ArtRes/ui/Canvas.prefab
 assets/artres/ui/deadpanel.prefab.ab
 	Assets/ArtRes/ui/DeadPanel.prefab
-assets/artres/ui/defaultmessagemodel.prefab.ab
-	Assets/ArtRes/ui/DefaultMessageModel.prefab
-assets/artres/ui/eventsystem.prefab.ab
-	Assets/ArtRes/ui/EventSystem.prefab
+assets/artres/ui/gamehudpanel.prefab.ab
+	Assets/ArtRes/ui/GameHudPanel.prefab
+assets/artres/ui/gameuiframe.prefab.ab
+	Assets/ArtRes/ui/GameUIFrame.prefab
+assets/artres/ui/gameuisetting.asset.ab
+	Assets/ArtRes/ui/GameUISetting.asset
 assets/artres/ui/noticepanel.prefab.ab
 	Assets/ArtRes/ui/NoticePanel.prefab
 assets/artres/ui/pausepanel.prefab.ab
 	Assets/ArtRes/ui/PausePanel.prefab
 assets/artres/ui/shoppanel.prefab.ab
 	Assets/ArtRes/ui/ShopPanel.prefab
-assets/artres/ui/uicamera.prefab.ab
-	Assets/ArtRes/ui/UICamera.prefab
+assets/artres/ui/toastpanel.prefab.ab
+	Assets/ArtRes/ui/ToastPanel.prefab
 assets/textmesh pro/shaders/tmp_sdf.shader.ab
 	Assets/TextMesh Pro/Shaders/TMP_SDF.shader
 packages/com.unity.render-pipelines.universal/runtime/materials/sprite-lit-default.mat.ab

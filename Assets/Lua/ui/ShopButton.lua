@@ -10,10 +10,14 @@ function ShopButton:Update()
 end
 function ShopButton:Buy()
     local game=GameBridge.Game()
-    if not game then GameBridge.TraceWarning('Shop', 'Buy without GameManager'); return end
+    if not game or self.cs.isSkillEnabled or game.coins<self.cs.costValue then return false end
     self.cs.isSkillEnabled=true; game:AddCoin(-self.cs.costValue); GameBridge.PlaySound(CS.AudioConfig.BuyOrSell)
+    GameUI.RefreshShop()
+    return true
 end
-function ShopButton:Btn_Skill_DoubleJump() local player=GameBridge.Player(); if player then self:Buy(); player.isDoubleJumpEnabled=true end end
-function ShopButton:Btn_Skill_SuperJump(value) local player=GameBridge.Player(); if player then self:Buy(); player.jumpForce=player.jumpForce*value end end
-function ShopButton:Btn_Skill_DoubleCoin() local game=GameBridge.Game(); if game then self:Buy(); game.isDoubleCoinEnabled=true end end
+function ShopButton:Btn_Skill_DoubleJump() local player=GameBridge.Player(); if player and self:Buy() then player.isDoubleJumpEnabled=true end end
+function ShopButton:Btn_Skill_SuperJump(value) local player=GameBridge.Player(); if player and self:Buy() then player.jumpForce=player.jumpForce*value end end
+function ShopButton:Btn_Skill_DoubleCoin() local game=GameBridge.Game(); if game and self:Buy() then game.isDoubleCoinEnabled=true end end
+function ShopButton:ExportState() return {} end
+function ShopButton:AfterReload(s) self.button=self.cs:GetComponent(typeof(UI.Button)) end
 return ShopButton

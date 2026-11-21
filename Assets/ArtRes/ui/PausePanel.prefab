@@ -1,5 +1,43 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1075013607883381556
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1594133937078848738}
+  m_Layer: 5
+  m_Name: Content
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1594133937078848738
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075013607883381556}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6220914377585114880}
+  - {fileID: 6083495733778057200}
+  - {fileID: 2613550896378255132}
+  m_Father: {fileID: 1629834059150731006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1201753310136094177
 GameObject:
   m_ObjectHideFlags: 0
@@ -156,19 +194,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2007020316833442033}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ScreenManager, Assembly-CSharp
-        m_MethodName: Btn_Reset
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &2309121342805920252
 GameObject:
   m_ObjectHideFlags: 0
@@ -606,19 +632,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3549906155081021762}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ScreenManager, Assembly-CSharp
-        m_MethodName: Btn_Apply
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &3226081249844372706
 GameObject:
   m_ObjectHideFlags: 0
@@ -1173,6 +1187,9 @@ GameObject:
   - component: {fileID: 3883950406862238917}
   - component: {fileID: 754310640213709736}
   - component: {fileID: 7014694960907097300}
+  - component: {fileID: 8562732191733663533}
+  - component: {fileID: 2616872224663286612}
+  - component: {fileID: 4385663779709589089}
   m_Layer: 5
   m_Name: PausePanel
   m_TagString: Untagged
@@ -1192,9 +1209,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6220914377585114880}
-  - {fileID: 6083495733778057200}
-  - {fileID: 2613550896378255132}
+  - {fileID: 1594133937078848738}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1217,14 +1232,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4174997068449490199}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0.60784316}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1252,6 +1267,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47e51a86d39d0b84898d2032041d8873, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animIn: {fileID: 2616872224663286612}
+  animOut: {fileID: 4385663779709589089}
+  properties:
+    hideOnForegroundLost: 1
+    windowQueuePriority: 0
+    isPopup: 1
+  buttons:
+  - button: {fileID: 2856914262434634303}
+    action: Quit_Btn
+  - button: {fileID: 8027792821575690173}
+    action: Resume_Btn
+  - button: {fileID: 6095802046514833204}
+    action: Btn_Apply
+  - button: {fileID: 3481415183991516008}
+    action: Btn_Reset
 --- !u!114 &7014694960907097300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1264,9 +1294,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee6aaa6430d2ec418f84fb308c72620, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  resolutionDropdown: {fileID: 0}
-  screenModeDropdown: {fileID: 0}
-  BlackMask: {fileID: 0}
+  luaModule: 
+  resolutionDropdown: {fileID: 8342141734087803306}
+  screenModeDropdown: {fileID: 3337801597517909543}
+  BlackMask: {fileID: 4200553636242433004}
+--- !u!225 &8562732191733663533
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4174997068449490199}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &2616872224663286612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4174997068449490199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 047150937eb6f53448d784aab5360021, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  content: {fileID: 1594133937078848738}
+  group: {fileID: 8562732191733663533}
+  isOut: 0
+  duration: 0.18
+  offset: {x: 0, y: 0}
+  scale: 0.94
+  ease: 9
+--- !u!114 &4385663779709589089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4174997068449490199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 047150937eb6f53448d784aab5360021, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  content: {fileID: 1594133937078848738}
+  group: {fileID: 8562732191733663533}
+  isOut: 1
+  duration: 0.12
+  offset: {x: 0, y: 0}
+  scale: 0.96
+  ease: 8
 --- !u!1 &4200553636242433004
 GameObject:
   m_ObjectHideFlags: 0
@@ -2571,7 +2652,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3084081790950791207}
-  m_Father: {fileID: 1629834059150731006}
+  m_Father: {fileID: 1594133937078848738}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2659,19 +2740,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8357457700631241591}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: Btn_ResumeGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &7223938648276599351
 GameObject:
   m_ObjectHideFlags: 0
@@ -3027,7 +3096,7 @@ RectTransform:
   - {fileID: 3722629508853997265}
   - {fileID: 1543669713189795137}
   - {fileID: 3851307200141028558}
-  m_Father: {fileID: 1629834059150731006}
+  m_Father: {fileID: 1594133937078848738}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3594,7 +3663,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7362018316586312319}
-  m_Father: {fileID: 1629834059150731006}
+  m_Father: {fileID: 1594133937078848738}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3682,19 +3751,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5111067040379134726}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: Btn_QuitGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &8956071205046340345
 GameObject:
   m_ObjectHideFlags: 0

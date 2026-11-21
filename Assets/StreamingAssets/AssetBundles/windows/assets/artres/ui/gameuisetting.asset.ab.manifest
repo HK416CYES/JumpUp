@@ -1,0 +1,33 @@
+ManifestFileVersion: 0
+CRC: 2427828223
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 635259d98302e42b76cd1cb471924fb6
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: e87bb04708e1f00ba867170b51b9c5ce
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 635259d98302e42b76cd1cb471924fb6
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: a540c0739d7747b383192dcb9844450c, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 6c4e05bb1c7b480e9b3a870846c8882c, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/ArtRes/ui/GameUISetting.asset
+Dependencies:
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/ui/deadpanel.prefab.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/ui/gamehudpanel.prefab.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/ui/gameuiframe.prefab.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/ui/noticepanel.prefab.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/ui/pausepanel.prefab.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/ui/shoppanel.prefab.ab
+- D:/Unity_Projects/JumpUp/Assets/StreamingAssets/AssetBundles/windows/assets/artres/ui/toastpanel.prefab.ab

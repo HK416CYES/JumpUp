@@ -1,5 +1,5 @@
 ManifestFileVersion: 0
-CRC: 894349884
+CRC: 4146664983
 AssetBundleManifest:
   AssetBundleInfos:
     Info_0:
@@ -166,29 +166,30 @@ AssetBundleManifest:
         Dependency_0: assets/artres/animation/wizard/wizard demo.controller.ab
         Dependency_1: assets/artres/image/wizard/skeletal.psb.ab
     Info_46:
-      Name: assets/artres/ui/canvas.prefab.ab
+      Name: assets/artres/ui/deadpanel.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+    Info_47:
+      Name: assets/artres/ui/gamehudpanel.prefab.ab
       Dependencies:
         Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
         Dependency_1: assets/artres/image/coin/coin-animation.png.ab
         Dependency_2: assets/artres/image/environment/fog.png.ab
-        Dependency_3: assets/artres/ui/defaultmessagemodel.prefab.ab
-        Dependency_4: assets/textmesh pro/resources/fonts & materials/liberationsans
+        Dependency_3: assets/textmesh pro/resources/fonts & materials/liberationsans
           sdf.asset.ab
-    Info_47:
-      Name: assets/artres/ui/deadpanel.prefab.ab
-      Dependencies:
-        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
     Info_48:
-      Name: assets/artres/ui/defaultmessagemodel.prefab.ab
-      Dependencies:
-        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
-        Dependency_1: assets/artres/image/toast/alert.png.ab
-        Dependency_2: assets/artres/image/toast/error.png.ab
-        Dependency_3: assets/artres/image/toast/info.png.ab
-        Dependency_4: assets/artres/image/toast/success.png.ab
-    Info_49:
-      Name: assets/artres/ui/eventsystem.prefab.ab
+      Name: assets/artres/ui/gameuiframe.prefab.ab
       Dependencies: {}
+    Info_49:
+      Name: assets/artres/ui/gameuisetting.asset.ab
+      Dependencies:
+        Dependency_0: assets/artres/ui/deadpanel.prefab.ab
+        Dependency_1: assets/artres/ui/gamehudpanel.prefab.ab
+        Dependency_2: assets/artres/ui/gameuiframe.prefab.ab
+        Dependency_3: assets/artres/ui/noticepanel.prefab.ab
+        Dependency_4: assets/artres/ui/pausepanel.prefab.ab
+        Dependency_5: assets/artres/ui/shoppanel.prefab.ab
+        Dependency_6: assets/artres/ui/toastpanel.prefab.ab
     Info_50:
       Name: assets/artres/ui/noticepanel.prefab.ab
       Dependencies:
@@ -204,8 +205,13 @@ AssetBundleManifest:
         Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
         Dependency_1: assets/artres/image/coin/coin-animation.png.ab
     Info_53:
-      Name: assets/artres/ui/uicamera.prefab.ab
-      Dependencies: {}
+      Name: assets/artres/ui/toastpanel.prefab.ab
+      Dependencies:
+        Dependency_0: "assets/artres/font/\u65B9\u6B63\u9ED1\u4F53\u7B80\u4F53 sdf.asset.ab"
+        Dependency_1: assets/artres/image/toast/alert.png.ab
+        Dependency_2: assets/artres/image/toast/error.png.ab
+        Dependency_3: assets/artres/image/toast/info.png.ab
+        Dependency_4: assets/artres/image/toast/success.png.ab
     Info_54:
       Name: assets/textmesh pro/shaders/tmp_sdf.shader.ab
       Dependencies: {}

@@ -13,21 +13,21 @@ public static class LuaGameBridge
     private const string ScreenHeightKey = "ScreenHeight";
     private const string ScreenModeKey = "ScreenMode";
 
-    public static void ShowNotice() => MyFrameWork.UIManager.Instance.ShowPanel<NoticePanel>(E_UILayer.System);
-    public static void HideNotice() => MyFrameWork.UIManager.Instance.HidePanel<NoticePanel>();
-    public static void EnsureUiThenShowNotice() => MyFrameWork.UIManager.Instance.EnsureInitialized(() => {
+    public static void ShowNotice() => GameUIService.OpenWindow(GameUIService.Notice);
+    public static void HideNotice() => GameUIService.CloseWindow(GameUIService.Notice);
+    public static void EnsureUiThenShowNotice() => GameUIService.EnsureInitialized(() => {
         var suppress = GetNoticeNoAgain();
         RuntimeDiagnostics.Log("Persistence", "Notice startup decision: suppress=" + suppress);
         if (!suppress) ShowNotice();
     });
-    public static void ShowPause() => MyFrameWork.UIManager.Instance.ShowPanel<PausePanel>(E_UILayer.Top);
-    public static void ShowDead() => MyFrameWork.UIManager.Instance.ShowPanel<DeadPanel>(E_UILayer.Top);
-    public static void HidePause() => MyFrameWork.UIManager.Instance.HidePanel<PausePanel>();
-    public static void HideDead() => MyFrameWork.UIManager.Instance.HidePanel<DeadPanel>(true);
-    public static void HideShop() => MyFrameWork.UIManager.Instance.HideShop();
-    public static bool IsPauseVisible() => MyFrameWork.UIManager.Instance.IsPanelVisible<PausePanel>();
+    public static void ShowPause() => GameUIService.OpenWindow(GameUIService.Pause);
+    public static void ShowDead() => GameUIService.ShowDead();
+    public static void HidePause() => GameUIService.CloseWindow(GameUIService.Pause);
+    public static void HideDead() => GameUIService.CloseWindow(GameUIService.Dead);
+    public static void HideShop() => GameUIService.CloseWindow(GameUIService.Shop);
+    public static bool IsPauseVisible() => GameUIService.GetScreenState(GameUIService.Pause) != UIFramework.Core.ScreenState.Hidden;
     public static void PrepareGameplayRestart() {
-        MyFrameWork.UIManager.Instance.ResetCurrentRunHeight();
+        GameUIService.CallHud("ResetCurrentRunHeight");
         ObjectPool.PoolManager.Instance.ClearGameObjectPoolsForSceneRestart();
         RuntimeDiagnostics.Log("Restart", "Cleared runtime object pools and reset current-round HUD height.");
     }
@@ -86,12 +86,9 @@ public static class LuaGameBridge
     public static void ClearAllPersistentData() {
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
-        MyFrameWork.UIManager.Instance.ResetMaxHistoryHeight();
+        GameUIService.CallHud("ResetMaxHistoryHeight");
         RuntimeDiagnostics.Log("Persistence", "Cleared all PlayerPrefs data.");
     }
-    // XLua cannot infer C# generic method arguments from Lua's typeof(T) value.
-    public static Toggle GetToggle(BasePanel panel, string controlName) =>
-        panel == null ? null : panel.GetControl<Toggle>(controlName);
     public static bool IsGroundAt(Transform first, Transform second) {
         var layer = LayerMask.GetMask("Ground");
         return Physics2D.OverlapCircle(first.position, .2f, layer) != null ||
@@ -124,9 +121,9 @@ public static class LuaGameBridge
     }
     public static void PlaySound(string path) { var audio = Audio(); if (audio != null) audio.PlayAudioClip(path); else TraceWarning("Audio", "missing AudioManager path=" + path); }
     public static void PauseAudio(bool pause) { var audio = Audio(); if (audio == null) return; if (pause) audio.PauseAudioSourceAll(); else audio.ContinueAudioSourceAll(); }
-    public static void RefreshGameHud() => MyFrameWork.UIManager.Instance.RefreshGameHud();
-    public static void ResetMaxHistoryHeight() => MyFrameWork.UIManager.Instance.ResetMaxHistoryHeight();
-    public static void SetFogAlpha(float alpha) => MyFrameWork.UIManager.Instance.SetFogAlpha(alpha);
+    public static void RefreshGameHud() => GameUIService.CallHud("Refresh");
+    public static void ResetMaxHistoryHeight() => GameUIService.CallHud("ResetMaxHistoryHeight");
+    public static void SetFogAlpha(float alpha) => GameUIService.SetFogAlpha(alpha);
     public static void Trace(string category, string message) => RuntimeDiagnostics.LogThrottled("Lua." + category + "." + message, 1f, "Lua/" + category, message);
     public static void TraceWarning(string category, string message) => RuntimeDiagnostics.LogWarning("Lua/" + category, message);
     public static void TraceFrame(string category, string message) => RuntimeDiagnostics.LogThrottled("LuaFrame." + category, 1f, "Lua/" + category, message);

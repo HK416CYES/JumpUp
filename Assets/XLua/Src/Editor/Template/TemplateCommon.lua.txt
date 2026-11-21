@@ -212,10 +212,11 @@ function CsFullTypeName(t)
     if t.DeclaringType then
         local name = _CsFullTypeName(t)
         local declaringTypeName = _CsFullTypeName(t.DeclaringType);
-        return xLuaClasses[declaringTypeName] and ("global::" .. name) or name
+        return (xLuaClasses[declaringTypeName] or xLuaClasses[name:match("^([^%.]+)")]) and ("global::" .. name) or name
     else
         local name = _CsFullTypeName(t)
-        return xLuaClasses[name] and ("global::" .. name) or name
+        -- Namespace roots can also collide with XLua types (e.g. ObjectPool.PoolManager).
+        return (xLuaClasses[name] or xLuaClasses[name:match("^([^%.]+)")]) and ("global::" .. name) or name
     end
 end
 

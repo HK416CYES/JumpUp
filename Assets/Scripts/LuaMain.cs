@@ -33,7 +33,7 @@ public class LuaMain : MonoBehaviour {
         if (Input.GetKeyDown(KeyCode.F6)) {
             var succeeded = LuaManager.Instance.ReloadAll(out var message);
             Debug.Log(message);
-            ToastNotification.Show(message, 2.5f, succeeded ? "Info" : "Error");
+            GameUIService.ShowToast(message, 2.5f, succeeded ? "Info" : "Error");
         }
         LuaManager.Instance.Tick();
     }
@@ -41,6 +41,7 @@ public class LuaMain : MonoBehaviour {
     private void OnDestroy() {
         if (_instance != this) return;
         _instance = null;
+        GameUIService.Shutdown();
         LuaManager.Instance.Dispose();
     }
 }

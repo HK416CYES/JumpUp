@@ -1,0 +1,16 @@
+﻿using System;
+using UnityEngine;
+
+namespace UIFramework.ViewAnimation {
+    /// <summary>
+    /// 界面动画组件
+    /// </summary>
+    public abstract class AniComponent : MonoBehaviour {
+        /// <summary>
+        /// 动画播放，动画执行完后调用CallWhenFinished
+        /// </summary>
+        public abstract void Animate(Transform target, Action callWhenFinished);
+        public virtual void Cancel() { }
+        public virtual void ResetToHidden() { }
+    }
+}

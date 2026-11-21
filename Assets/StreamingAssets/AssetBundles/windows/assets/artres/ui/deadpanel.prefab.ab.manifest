@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 2298247283
+CRC: 3287509464
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 7b003203b0177ee1ff7b93ff7148ad22
+    Hash: b51450e8927ed089267299867b16033b
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 94b3d9caf6f4d84a902d80155c4d8e0a
+    Hash: 7baa9558947c57e58acfa7ee9d4b82d6
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 7b003203b0177ee1ff7b93ff7148ad22
+    Hash: b51450e8927ed089267299867b16033b
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -28,6 +28,8 @@ ClassTypes:
   Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 4252b2d75caabd04eb36fbebedb604cf, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 047150937eb6f53448d784aab5360021, type: 3}
 - Class: 115
   Script: {instanceID: 0}
 - Class: 213
@@ -36,15 +38,17 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 224
   Script: {instanceID: 0}
+- Class: 225
+  Script: {instanceID: 0}
 SerializeReferenceClassIdentifiers:
+- AssemblyName: Assembly-CSharp
+  ClassName: LuaUIButtonBinding
+- AssemblyName: Assembly-CSharp
+  ClassName: UIFramework.Window.WindowProperties
 - AssemblyName: Unity.TextMeshPro
   ClassName: TMPro.VertexGradient
 - AssemblyName: UnityEngine.CoreModule
-  ClassName: UnityEngine.Events.ArgumentCache
-- AssemblyName: UnityEngine.CoreModule
   ClassName: UnityEngine.Events.PersistentCallGroup
-- AssemblyName: UnityEngine.CoreModule
-  ClassName: UnityEngine.Events.PersistentListenerMode
 - AssemblyName: UnityEngine.UI
   ClassName: UnityEngine.UI.AnimationTriggers
 - AssemblyName: UnityEngine.UI

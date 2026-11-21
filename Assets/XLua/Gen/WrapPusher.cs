@@ -34,6 +34,9 @@ namespace XLua
 				translator.RegisterPushAndGetAndUpdate<UnityEngine.Ray>(translator.PushUnityEngineRay, translator.Get, translator.UpdateUnityEngineRay);
 				translator.RegisterPushAndGetAndUpdate<UnityEngine.Bounds>(translator.PushUnityEngineBounds, translator.Get, translator.UpdateUnityEngineBounds);
 				translator.RegisterPushAndGetAndUpdate<UnityEngine.Ray2D>(translator.PushUnityEngineRay2D, translator.Get, translator.UpdateUnityEngineRay2D);
+				translator.RegisterPushAndGetAndUpdate<UnityEngine.KeyCode>(translator.PushUnityEngineKeyCode, translator.Get, translator.UpdateUnityEngineKeyCode);
+				translator.RegisterPushAndGetAndUpdate<UnityEngine.FullScreenMode>(translator.PushUnityEngineFullScreenMode, translator.Get, translator.UpdateUnityEngineFullScreenMode);
+				translator.RegisterPushAndGetAndUpdate<UIFramework.Core.ScreenState>(translator.PushUIFrameworkCoreScreenState, translator.Get, translator.UpdateUIFrameworkCoreScreenState);
 				translator.RegisterPushAndGetAndUpdate<Tutorial.TestEnum>(translator.PushTutorialTestEnum, translator.Get, translator.UpdateTutorialTestEnum);
 				translator.RegisterPushAndGetAndUpdate<Tutorial.DerivedClass.TestEnumInner>(translator.PushTutorialDerivedClassTestEnumInner, translator.Get, translator.UpdateTutorialDerivedClassTestEnumInner);
 			
@@ -572,6 +575,258 @@ namespace XLua
             }
         }
         
+        int UnityEngineKeyCode_TypeID = -1;
+		int UnityEngineKeyCode_EnumRef = -1;
+        
+        public void PushUnityEngineKeyCode(RealStatePtr L, UnityEngine.KeyCode val)
+        {
+            if (UnityEngineKeyCode_TypeID == -1)
+            {
+			    bool is_first;
+                UnityEngineKeyCode_TypeID = getTypeId(L, typeof(UnityEngine.KeyCode), out is_first);
+				
+				if (UnityEngineKeyCode_EnumRef == -1)
+				{
+				    Utils.LoadCSTable(L, typeof(UnityEngine.KeyCode));
+				    UnityEngineKeyCode_EnumRef = LuaAPI.luaL_ref(L, LuaIndexes.LUA_REGISTRYINDEX);
+				}
+				
+            }
+			
+			if (LuaAPI.xlua_tryget_cachedud(L, (int)val, UnityEngineKeyCode_EnumRef) == 1)
+            {
+			    return;
+			}
+			
+            IntPtr buff = LuaAPI.xlua_pushstruct(L, 4, UnityEngineKeyCode_TypeID);
+            if (!CopyByValue.Pack(buff, 0, (int)val))
+            {
+                throw new Exception("pack fail fail for UnityEngine.KeyCode ,value="+val);
+            }
+			
+			LuaAPI.lua_getref(L, UnityEngineKeyCode_EnumRef);
+			LuaAPI.lua_pushvalue(L, -2);
+			LuaAPI.xlua_rawseti(L, -2, (int)val);
+			LuaAPI.lua_pop(L, 1);
+			
+        }
+		
+        public void Get(RealStatePtr L, int index, out UnityEngine.KeyCode val)
+        {
+		    LuaTypes type = LuaAPI.lua_type(L, index);
+            if (type == LuaTypes.LUA_TUSERDATA )
+            {
+			    if (LuaAPI.xlua_gettypeid(L, index) != UnityEngineKeyCode_TypeID)
+				{
+				    throw new Exception("invalid userdata for UnityEngine.KeyCode");
+				}
+				
+                IntPtr buff = LuaAPI.lua_touserdata(L, index);
+				int e;
+                if (!CopyByValue.UnPack(buff, 0, out e))
+                {
+                    throw new Exception("unpack fail for UnityEngine.KeyCode");
+                }
+				val = (UnityEngine.KeyCode)e;
+                
+            }
+            else
+            {
+                val = (UnityEngine.KeyCode)objectCasters.GetCaster(typeof(UnityEngine.KeyCode))(L, index, null);
+            }
+        }
+		
+        public void UpdateUnityEngineKeyCode(RealStatePtr L, int index, UnityEngine.KeyCode val)
+        {
+		    
+            if (LuaAPI.lua_type(L, index) == LuaTypes.LUA_TUSERDATA)
+            {
+			    if (LuaAPI.xlua_gettypeid(L, index) != UnityEngineKeyCode_TypeID)
+				{
+				    throw new Exception("invalid userdata for UnityEngine.KeyCode");
+				}
+				
+                IntPtr buff = LuaAPI.lua_touserdata(L, index);
+                if (!CopyByValue.Pack(buff, 0,  (int)val))
+                {
+                    throw new Exception("pack fail for UnityEngine.KeyCode ,value="+val);
+                }
+            }
+			
+            else
+            {
+                throw new Exception("try to update a data with lua type:" + LuaAPI.lua_type(L, index));
+            }
+        }
+        
+        int UnityEngineFullScreenMode_TypeID = -1;
+		int UnityEngineFullScreenMode_EnumRef = -1;
+        
+        public void PushUnityEngineFullScreenMode(RealStatePtr L, UnityEngine.FullScreenMode val)
+        {
+            if (UnityEngineFullScreenMode_TypeID == -1)
+            {
+			    bool is_first;
+                UnityEngineFullScreenMode_TypeID = getTypeId(L, typeof(UnityEngine.FullScreenMode), out is_first);
+				
+				if (UnityEngineFullScreenMode_EnumRef == -1)
+				{
+				    Utils.LoadCSTable(L, typeof(UnityEngine.FullScreenMode));
+				    UnityEngineFullScreenMode_EnumRef = LuaAPI.luaL_ref(L, LuaIndexes.LUA_REGISTRYINDEX);
+				}
+				
+            }
+			
+			if (LuaAPI.xlua_tryget_cachedud(L, (int)val, UnityEngineFullScreenMode_EnumRef) == 1)
+            {
+			    return;
+			}
+			
+            IntPtr buff = LuaAPI.xlua_pushstruct(L, 4, UnityEngineFullScreenMode_TypeID);
+            if (!CopyByValue.Pack(buff, 0, (int)val))
+            {
+                throw new Exception("pack fail fail for UnityEngine.FullScreenMode ,value="+val);
+            }
+			
+			LuaAPI.lua_getref(L, UnityEngineFullScreenMode_EnumRef);
+			LuaAPI.lua_pushvalue(L, -2);
+			LuaAPI.xlua_rawseti(L, -2, (int)val);
+			LuaAPI.lua_pop(L, 1);
+			
+        }
+		
+        public void Get(RealStatePtr L, int index, out UnityEngine.FullScreenMode val)
+        {
+		    LuaTypes type = LuaAPI.lua_type(L, index);
+            if (type == LuaTypes.LUA_TUSERDATA )
+            {
+			    if (LuaAPI.xlua_gettypeid(L, index) != UnityEngineFullScreenMode_TypeID)
+				{
+				    throw new Exception("invalid userdata for UnityEngine.FullScreenMode");
+				}
+				
+                IntPtr buff = LuaAPI.lua_touserdata(L, index);
+				int e;
+                if (!CopyByValue.UnPack(buff, 0, out e))
+                {
+                    throw new Exception("unpack fail for UnityEngine.FullScreenMode");
+                }
+				val = (UnityEngine.FullScreenMode)e;
+                
+            }
+            else
+            {
+                val = (UnityEngine.FullScreenMode)objectCasters.GetCaster(typeof(UnityEngine.FullScreenMode))(L, index, null);
+            }
+        }
+		
+        public void UpdateUnityEngineFullScreenMode(RealStatePtr L, int index, UnityEngine.FullScreenMode val)
+        {
+		    
+            if (LuaAPI.lua_type(L, index) == LuaTypes.LUA_TUSERDATA)
+            {
+			    if (LuaAPI.xlua_gettypeid(L, index) != UnityEngineFullScreenMode_TypeID)
+				{
+				    throw new Exception("invalid userdata for UnityEngine.FullScreenMode");
+				}
+				
+                IntPtr buff = LuaAPI.lua_touserdata(L, index);
+                if (!CopyByValue.Pack(buff, 0,  (int)val))
+                {
+                    throw new Exception("pack fail for UnityEngine.FullScreenMode ,value="+val);
+                }
+            }
+			
+            else
+            {
+                throw new Exception("try to update a data with lua type:" + LuaAPI.lua_type(L, index));
+            }
+        }
+        
+        int UIFrameworkCoreScreenState_TypeID = -1;
+		int UIFrameworkCoreScreenState_EnumRef = -1;
+        
+        public void PushUIFrameworkCoreScreenState(RealStatePtr L, UIFramework.Core.ScreenState val)
+        {
+            if (UIFrameworkCoreScreenState_TypeID == -1)
+            {
+			    bool is_first;
+                UIFrameworkCoreScreenState_TypeID = getTypeId(L, typeof(UIFramework.Core.ScreenState), out is_first);
+				
+				if (UIFrameworkCoreScreenState_EnumRef == -1)
+				{
+				    Utils.LoadCSTable(L, typeof(UIFramework.Core.ScreenState));
+				    UIFrameworkCoreScreenState_EnumRef = LuaAPI.luaL_ref(L, LuaIndexes.LUA_REGISTRYINDEX);
+				}
+				
+            }
+			
+			if (LuaAPI.xlua_tryget_cachedud(L, (int)val, UIFrameworkCoreScreenState_EnumRef) == 1)
+            {
+			    return;
+			}
+			
+            IntPtr buff = LuaAPI.xlua_pushstruct(L, 4, UIFrameworkCoreScreenState_TypeID);
+            if (!CopyByValue.Pack(buff, 0, (int)val))
+            {
+                throw new Exception("pack fail fail for UIFramework.Core.ScreenState ,value="+val);
+            }
+			
+			LuaAPI.lua_getref(L, UIFrameworkCoreScreenState_EnumRef);
+			LuaAPI.lua_pushvalue(L, -2);
+			LuaAPI.xlua_rawseti(L, -2, (int)val);
+			LuaAPI.lua_pop(L, 1);
+			
+        }
+		
+        public void Get(RealStatePtr L, int index, out UIFramework.Core.ScreenState val)
+        {
+		    LuaTypes type = LuaAPI.lua_type(L, index);
+            if (type == LuaTypes.LUA_TUSERDATA )
+            {
+			    if (LuaAPI.xlua_gettypeid(L, index) != UIFrameworkCoreScreenState_TypeID)
+				{
+				    throw new Exception("invalid userdata for UIFramework.Core.ScreenState");
+				}
+				
+                IntPtr buff = LuaAPI.lua_touserdata(L, index);
+				int e;
+                if (!CopyByValue.UnPack(buff, 0, out e))
+                {
+                    throw new Exception("unpack fail for UIFramework.Core.ScreenState");
+                }
+				val = (UIFramework.Core.ScreenState)e;
+                
+            }
+            else
+            {
+                val = (UIFramework.Core.ScreenState)objectCasters.GetCaster(typeof(UIFramework.Core.ScreenState))(L, index, null);
+            }
+        }
+		
+        public void UpdateUIFrameworkCoreScreenState(RealStatePtr L, int index, UIFramework.Core.ScreenState val)
+        {
+		    
+            if (LuaAPI.lua_type(L, index) == LuaTypes.LUA_TUSERDATA)
+            {
+			    if (LuaAPI.xlua_gettypeid(L, index) != UIFrameworkCoreScreenState_TypeID)
+				{
+				    throw new Exception("invalid userdata for UIFramework.Core.ScreenState");
+				}
+				
+                IntPtr buff = LuaAPI.lua_touserdata(L, index);
+                if (!CopyByValue.Pack(buff, 0,  (int)val))
+                {
+                    throw new Exception("pack fail for UIFramework.Core.ScreenState ,value="+val);
+                }
+            }
+			
+            else
+            {
+                throw new Exception("try to update a data with lua type:" + LuaAPI.lua_type(L, index));
+            }
+        }
+        
         int TutorialTestEnum_TypeID = -1;
 		int TutorialTestEnum_EnumRef = -1;
         
@@ -799,6 +1054,24 @@ namespace XLua
 				translator.PushUnityEngineRay2D(L, array[index]);
 				return true;
 			}
+			else if (type == typeof(UnityEngine.KeyCode[]))
+			{
+			    UnityEngine.KeyCode[] array = obj as UnityEngine.KeyCode[];
+				translator.PushUnityEngineKeyCode(L, array[index]);
+				return true;
+			}
+			else if (type == typeof(UnityEngine.FullScreenMode[]))
+			{
+			    UnityEngine.FullScreenMode[] array = obj as UnityEngine.FullScreenMode[];
+				translator.PushUnityEngineFullScreenMode(L, array[index]);
+				return true;
+			}
+			else if (type == typeof(UIFramework.Core.ScreenState[]))
+			{
+			    UIFramework.Core.ScreenState[] array = obj as UIFramework.Core.ScreenState[];
+				translator.PushUIFrameworkCoreScreenState(L, array[index]);
+				return true;
+			}
 			else if (type == typeof(Tutorial.TestEnum[]))
 			{
 			    Tutorial.TestEnum[] array = obj as Tutorial.TestEnum[];
@@ -862,6 +1135,24 @@ namespace XLua
 			else if (type == typeof(UnityEngine.Ray2D[]))
 			{
 			    UnityEngine.Ray2D[] array = obj as UnityEngine.Ray2D[];
+				translator.Get(L, obj_idx, out array[array_idx]);
+				return true;
+			}
+			else if (type == typeof(UnityEngine.KeyCode[]))
+			{
+			    UnityEngine.KeyCode[] array = obj as UnityEngine.KeyCode[];
+				translator.Get(L, obj_idx, out array[array_idx]);
+				return true;
+			}
+			else if (type == typeof(UnityEngine.FullScreenMode[]))
+			{
+			    UnityEngine.FullScreenMode[] array = obj as UnityEngine.FullScreenMode[];
+				translator.Get(L, obj_idx, out array[array_idx]);
+				return true;
+			}
+			else if (type == typeof(UIFramework.Core.ScreenState[]))
+			{
+			    UIFramework.Core.ScreenState[] array = obj as UIFramework.Core.ScreenState[];
 				translator.Get(L, obj_idx, out array[array_idx]);
 				return true;
 			}

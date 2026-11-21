@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a540c0739d7747b383192dcb9844450c, type: 3}
+  m_Name: GameUISetting
+  m_EditorClassIdentifier: 
+  templateUIPrefab: {fileID: 8982141097108454875, guid: 919a46640b10c9b4ea8dff97579ac9ad, type: 3}
+  screensToRegister:
+  - {fileID: 557042617500497197, guid: 04d496e4ba63b2f4a854a7fa2efa3036, type: 3}
+  - {fileID: 2609819695622690383, guid: 917092f1120f507459d745b310b468ba, type: 3}
+  - {fileID: 4174997068449490199, guid: d298e0b3d208eac4ab00d76aaae09e0c, type: 3}
+  - {fileID: 6927832500228098259, guid: 9934fb7fcd330ef478f7be7693a3455f, type: 3}
+  - {fileID: 6384624836477498798, guid: 7566a9ab440f67f45bb16d1c05771f81, type: 3}
+  - {fileID: 6847209661513627949, guid: d6734609f6237fb449f5a1a68e63f01d, type: 3}
+  deactivateScreenGOs: 1

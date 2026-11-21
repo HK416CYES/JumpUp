@@ -17,4 +17,5 @@ Screen = Unity.Screen
 Application = Unity.Application
 SceneManager = CS.UnityEngine.SceneManagement.SceneManager
 GameBridge = CS.LuaGameBridge
+GameUI = CS.GameUIService
 return { }

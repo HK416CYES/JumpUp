@@ -21,6 +21,7 @@ public class LuaManager : SingletonBase<LuaManager> {
         luaEnv = new LuaEnv();
         CopyBundledScriptsToWritableDirectory();
         luaEnv.AddLoader(MyCustomLoader);
+        LoadModule("Object");
         LoadModule("bootstrap.Namespaces");
         LoadModule("bootstrap.Bootstrap");
     }
@@ -93,12 +94,20 @@ public class LuaManager : SingletonBase<LuaManager> {
             try {
                 foreach (var module in targets) backup[module] = loaded.Get<object>(module);
                 foreach (var module in targets) { loaded.Set<string, object>(module, null); LoadModule(module); }
+                foreach (var state in states) if (state.Key != null) state.Key.RebindLua(state.Value);
             } catch {
                 foreach (var entry in backup) loaded.Set<string, object>(entry.Key, entry.Value);
+                // Recreate already-rebound controllers from the restored modules and exported state.
+                foreach (var state in states) {
+                    try { state.Key.RebindLua(state.Value); }
+                    catch (Exception rollbackException) { Debug.LogException(rollbackException); }
+                }
                 throw;
-            } finally { loaded.Dispose(); package.Dispose(); }
-
-            foreach (var state in states) if (state.Key != null) state.Key.RebindLua(state.Value);
+            } finally {
+                foreach (var value in backup.Values) (value as IDisposable)?.Dispose();
+                foreach (var value in states.Values) (value as IDisposable)?.Dispose();
+                loaded.Dispose(); package.Dispose();
+            }
             message = $"Lua 热更新成功（{targets.Count} 个模块）";
             return true;
         } catch (Exception exception) {
