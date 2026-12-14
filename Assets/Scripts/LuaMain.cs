@@ -25,6 +25,11 @@ public class LuaMain : MonoBehaviour {
     }
     // Start is called before the first frame update
     private void Start() {
+        if (LuaGameBridge.HasDisplaySettings()) {
+            var modes = new[] { FullScreenMode.ExclusiveFullScreen, FullScreenMode.FullScreenWindow, FullScreenMode.Windowed };
+            var mode = Mathf.Clamp(LuaGameBridge.GetSavedScreenMode(), 0, modes.Length - 1);
+            Screen.SetResolution(LuaGameBridge.GetSavedScreenWidth(), LuaGameBridge.GetSavedScreenHeight(), modes[mode]);
+        }
         LuaManager.Instance.LoadModule("bootstrap.Bootstrap");
     }
 

@@ -13,6 +13,17 @@ namespace UIFramework.Window {
         public bool IsTransitioning => transitioning.Count > 0;
         public event Action RequestScreenBlock;
         public event Action RequestScreenUnblock;
+        internal event Action<IScreenController> RequestDiscarded;
+        internal bool IsReserved(IScreenController screen) {
+            if (CurrentWindow == screen || replacement?.Screen == screen || transitioning.Contains(screen)) return true;
+            foreach (var entry in queue) if (entry.Screen == screen) return true;
+            return false;
+        }
+        private void DiscardPending() {
+            if (replacement.HasValue) RequestDiscarded?.Invoke(replacement.Value.Screen);
+            replacement = null;
+            while (queue.Count > 0) RequestDiscarded?.Invoke(queue.Dequeue().Screen);
+        }
         protected override void ProcessScreenRegister(string id, IWindowController screen) {
             base.ProcessScreenRegister(id, screen);
             screen.InTransitionFinished += InFinished;
@@ -24,7 +35,11 @@ namespace UIFramework.Window {
             screen.CloseRequest -= CloseRequested;
             transitioning.Remove(screen);
             if (CurrentWindow == screen) CurrentWindow = null;
-            replacement = null; queue.Clear();
+            if (replacement?.Screen == screen) replacement = null;
+            for (int i = queue.Count; i > 0; i--) {
+                var entry = queue.Dequeue();
+                if (entry.Screen != screen) queue.Enqueue(entry);
+            }
             base.ProcessScreenUnregister(id, screen);
             Refresh();
         }
@@ -38,7 +53,8 @@ namespace UIFramework.Window {
                 foreach (var pending in queue) if (pending.Screen == screen) return;
                 queue.Enqueue(entry); return;
             }
-            replacement = entry; queue.Clear();
+            DiscardPending();
+            replacement = entry;
             HideScreen(CurrentWindow);
         }
         public override void HideScreen(IWindowController screen) {
@@ -68,7 +84,7 @@ namespace UIFramework.Window {
             if (transitioning.Count == 0) RequestScreenUnblock?.Invoke();
         }
         public override void HideAll(bool animate = true) {
-            replacement = null; queue.Clear(); resetting = true;
+            DiscardPending(); resetting = true;
             foreach (var screen in new List<IWindowController>(registeredScreens.Values)) {
                 if (!screen.IsVisible) continue;
                 transitioning.Add(screen); RequestScreenBlock?.Invoke(); screen.Hide(animate);

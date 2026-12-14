@@ -21,3 +21,10 @@ MonoBehaviour:
   - {fileID: 6384624836477498798, guid: 7566a9ab440f67f45bb16d1c05771f81, type: 3}
   - {fileID: 6847209661513627949, guid: d6734609f6237fb449f5a1a68e63f01d, type: 3}
   deactivateScreenGOs: 1
+  lruScreens:
+  - {fileID: 2609819695622690383, guid: 917092f1120f507459d745b310b468ba, type: 3}
+  - {fileID: 4174997068449490199, guid: d298e0b3d208eac4ab00d76aaae09e0c, type: 3}
+  - {fileID: 6927832500228098259, guid: 9934fb7fcd330ef478f7be7693a3455f, type: 3}
+  - {fileID: 6384624836477498798, guid: 7566a9ab440f67f45bb16d1c05771f81, type: 3}
+  hiddenCapacity: 2
+  hiddenGraceSeconds: 5

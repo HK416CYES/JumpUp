@@ -1,6 +1,8 @@
 local GameManager = Class('GameManager')
 function GameManager:ctor(cs) self.cs = cs end
 function GameManager:Awake()
+    -- This table belongs to the round, independently of the shop view's lifetime.
+    JumpUpPurchasedSkills = {}
     self.cs.coins = 0
     GameBridge.EnsureUiThenShowNotice()
     GameBridge.Trace('Game', 'Awake coins=0')
@@ -15,7 +17,10 @@ function GameManager:Update()
                 if GameUI.CurrentWindowId~=nil then return end
                 self:Resume(false); GameBridge.PlaySound(CS.AudioConfig.CloseShop)
             end)
-        elseif current==nil then self:Pause(true); GameBridge.ShowPause() end
+        elseif current==nil then
+            GameBridge.ShowPause()
+            if GameUI.CurrentWindowId == GameUI.Pause then self:Pause(true) end
+        end
     end
     GameBridge.RefreshGameHud()
     local player=GameBridge.Player()

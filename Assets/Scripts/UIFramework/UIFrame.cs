@@ -1,5 +1,6 @@
 ﻿using System;
 using UIFramework.Core;
+using System.Collections.Generic;
 using UIFramework.Panel;
 using UIFramework.Window;
 using UnityEngine;
@@ -21,11 +22,92 @@ namespace UIFramework {
         private GraphicRaycaster graphicRaycaster;
         private Camera boundCamera;
         private bool inputBlocked;
+        private readonly Dictionary<string, GameObject> lazy = new();
+        private readonly LinkedList<(IScreenController screen, double time)> hidden = new();
+        private readonly Dictionary<string, LinkedListNode<(IScreenController screen, double time)>> nodes = new();
+        private readonly List<IScreenController> pending = new();
+        private int capacity;
+        private float grace;
+        public event Action<IScreenController> InstanceCreated;
+        public event Action<IScreenController> InstanceRemoving;
+
+        internal void ConfigureCache(int count, float seconds) {
+            capacity = Mathf.Max(0, count);
+            grace = Mathf.Max(0, seconds);
+        }
+
+        internal void RegisterLazy(GameObject prefab) {
+            lazy.Add(prefab.name, prefab);
+        }
+
+        private void Forget(string id) {
+            if (nodes.TryGetValue(id, out var node)) {
+                hidden.Remove(node);
+                nodes.Remove(id);
+            }
+        }
+
+        private void Consider(IScreenController screen) {
+            if (!lazy.ContainsKey(screen.ScreenId)) return;
+            pending.Remove(screen);
+            pending.Add(screen);
+        }
+
+        private bool CanCache(IScreenController screen) {
+            return GetScreen(screen.ScreenId) == screen &&
+                   screen.State == ScreenState.Hidden && !windowLayer.IsReserved(screen);
+        }
+
+        private void LateUpdate() {
+            foreach (var screen in pending) {
+                if (!CanCache(screen)) continue;
+                Forget(screen.ScreenId);
+                nodes.Add(screen.ScreenId, hidden.AddLast((screen, Time.unscaledTimeAsDouble)));
+            }
+
+            pending.Clear();
+            if (hidden.Count <= capacity) return;
+            var oldest = hidden.First.Value;
+            if (Time.unscaledTimeAsDouble - oldest.time < grace) return;
+            Forget(oldest.screen.ScreenId);
+            if (CanCache(oldest.screen)) RemoveInstance(oldest.screen);
+        }
+
+        private void RemoveInstance(IScreenController screen) {
+            var id = screen.ScreenId;
+            screen.OutTransitionFinished -= Consider;
+            InstanceRemoving?.Invoke(screen);
+            if (screen is IWindowController window) windowLayer.UnregisterScreen(id, window);
+            else panelLayer.UnregisterScreen(id, (IPanelController)screen);
+            Destroy(((Component)screen).gameObject);
+        }
+
+        private void Acquire(string id) {
+            if (!lazy.TryGetValue(id, out var prefab)) return;
+            Forget(id);
+            if (GetScreen(id) != null) return;
+            var clone = Instantiate(prefab, transform);
+            var screen = clone.GetComponent<IScreenController>();
+            try {
+                RegisterScreen(id, screen, clone.transform);
+                InstanceCreated?.Invoke(screen);
+                screen.OutTransitionFinished += Consider;
+            }
+            catch (Exception error) {
+                if (GetScreen(id) == screen) RemoveInstance(screen);
+                else Destroy(clone);
+                throw new InvalidOperationException("Failed to initialize screen " + id, error);
+            }
+        }
+
         public bool CameraReady { get; private set; }
         public bool IsBoundToMainCamera => boundCamera != null && boundCamera == Camera.main;
         public bool IsTransitioning => windowLayer != null && windowLayer.IsTransitioning;
         public string CurrentWindowId => windowLayer?.CurrentWindow?.ScreenId;
-        public IScreenController GetScreen(string id) => (IScreenController)windowLayer.GetScreen(id) ?? panelLayer.GetScreen(id);
+
+        public IScreenController GetScreen(string id) {
+            return (IScreenController)windowLayer.GetScreen(id) ?? panelLayer.GetScreen(id);
+        }
 
         /// <summary>
         /// 主Canvas
@@ -63,6 +145,7 @@ namespace UIFramework {
                     windowLayer.Initialize();
                     windowLayer.RequestScreenBlock += OnRequestScreenBlock;
                     windowLayer.RequestScreenUnblock += OnRequestScreenUnblock;
+                    windowLayer.RequestDiscarded += Consider;
                 }
             }
 
@@ -71,9 +154,11 @@ namespace UIFramework {
                 throw new InvalidOperationException("UIFrame missing required layers or raycaster");
             TryBindCamera();
         }
+
         private void Update() {
             if (!CameraReady || boundCamera != Camera.main) TryBindCamera();
         }
+
         public bool TryBindCamera() {
             var main = Camera.main;
             if (boundCamera != main) {
@@ -81,6 +166,7 @@ namespace UIFramework {
                     oldData.cameraStack?.Remove(UICamera);
                 boundCamera = null;
             }
+
             CameraReady = false;
             if (MainCanvas.renderMode != RenderMode.ScreenSpaceCamera || UICamera == null)
                 throw new InvalidOperationException("UIFrame requires Screen Space Camera and a serialized UI camera");
@@ -97,15 +183,18 @@ namespace UIFramework {
                 boundCamera = main;
                 CameraReady = true;
             }
+
             if (graphicRaycaster != null) graphicRaycaster.enabled = CameraReady && !inputBlocked;
             return CameraReady;
         }
+
         private void OnDestroy() {
             if (boundCamera != null && boundCamera.TryGetComponent<UniversalAdditionalCameraData>(out var data))
                 data.cameraStack?.Remove(UICamera);
             if (windowLayer != null) {
                 windowLayer.RequestScreenBlock -= OnRequestScreenBlock;
                 windowLayer.RequestScreenUnblock -= OnRequestScreenUnblock;
+                windowLayer.RequestDiscarded -= Consider;
             }
         }
 
@@ -113,6 +202,7 @@ namespace UIFramework {
         /// 通过id显示面板
         /// </summary>
         public void ShowPanel(string screenId) {
+            Acquire(screenId);
             panelLayer.ShowScreenById(screenId);
         }
 
@@ -120,6 +210,7 @@ namespace UIFramework {
         /// 通过id显示面板（带属性）
         /// </summary>
         public void ShowPanel<T>(string screenId, T properties) where T : IPanelProperties {
+            Acquire(screenId);
             panelLayer.ShowScreenById(screenId, properties);
         }
 
@@ -127,13 +218,14 @@ namespace UIFramework {
         /// 通过id隐藏面板
         /// </summary>
         public void HidePanel(string screenId) {
-            panelLayer.HideScreenById(screenId);
+            if (panelLayer.IsScreenRegistered(screenId)) panelLayer.HideScreenById(screenId);
         }
 
         /// <summary>
         /// 通过id显示窗口
         /// </summary>
         public void OpenWindow(string screenId) {
+            Acquire(screenId);
             windowLayer.ShowScreenById(screenId);
         }
 
@@ -141,6 +233,7 @@ namespace UIFramework {
         /// 通过id显示窗口（带属性）
         /// </summary>
         public void OpenWindow<T>(string screenId, T properties) where T : IWindowProperties {
+            Acquire(screenId);
             windowLayer.ShowScreenById(screenId, properties);
         }
 
@@ -148,7 +241,7 @@ namespace UIFramework {
         /// 通过id隐藏窗口
         /// </summary>
         public void CloseWindow(string screenId) {
-            windowLayer.HideScreenById(screenId);
+            if (windowLayer.IsScreenRegistered(screenId)) windowLayer.HideScreenById(screenId);
         }
 
         /// <summary>
@@ -163,6 +256,7 @@ namespace UIFramework {
         /// </summary>
         /// <param name="screenId"></param>
         public void ShowScreen(string screenId) {
+            Acquire(screenId);
             if (IsScreenRegistered(screenId, out var type)) {
                 if (type == typeof(IWindowController)) OpenWindow(screenId);
                 else if (type == typeof(IPanelController)) ShowPanel(screenId);

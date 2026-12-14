@@ -3,7 +3,26 @@ function ScreenManager:ctor(cs) self.cs=cs; self.modes={Unity.FullScreenMode.Exc
 function ScreenManager:Awake()
     assert(self.cs.resolutionDropdown and self.cs.screenModeDropdown, 'Missing serialized screen dropdowns')
 end
-function ScreenManager:Start() self:InitializeOptions(); self:LoadPlayerSettings() end
+function ScreenManager:Start()
+    self:InitializeOptions()
+    if JumpUpDisplayDraft then
+        self.cs.screenModeDropdown:SetValueWithoutNotify(JumpUpDisplayDraft.mode)
+        for i=0,self.resolutions.Length-1 do
+            local res=self.resolutions[i]
+            if res.width==JumpUpDisplayDraft.width and res.height==JumpUpDisplayDraft.height then
+                self.cs.resolutionDropdown:SetValueWithoutNotify(i)
+                break
+            end
+        end
+        self:DropDown_ScreenModeChange()
+    end
+end
+function ScreenManager:RememberDraft()
+    if not self.resolutions then return end
+    local index=self.cs.resolutionDropdown.value
+    local res=index<self.resolutions.Length and self.resolutions[index]
+    JumpUpDisplayDraft={mode=self.cs.screenModeDropdown.value,width=res and res.width,height=res and res.height}
+end
 function ScreenManager:InitializeOptions()
     GameBridge.SetDropdownOptions(self.cs.screenModeDropdown, {'全屏（重启）','窗口全屏','窗口模式'})
     self.resolutions=Screen.resolutions
@@ -20,9 +39,6 @@ function ScreenManager:DropDown_ScreenModeChange()
     local full=self.cs.screenModeDropdown.value==1
     if self.cs.BlackMask then self.cs.BlackMask:SetActive(full) end
     self.cs.resolutionDropdown.enabled=not full
-end
-function ScreenManager:LoadPlayerSettings()
-    if GameBridge.HasDisplaySettings() then Screen.SetResolution(GameBridge.GetSavedScreenWidth(),GameBridge.GetSavedScreenHeight(),self.modes[GameBridge.GetSavedScreenMode()+1]) end
 end
 function ScreenManager:ExportState() return {} end
 function ScreenManager:AfterReload(s) self.resolutions=Screen.resolutions end

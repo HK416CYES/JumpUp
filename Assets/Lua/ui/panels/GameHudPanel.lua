@@ -43,7 +43,13 @@ function Panel:SetFogAlpha(alpha) self.cs.fog.color=CS.UnityEngine.Color(1,1,1,M
 function Panel:ClickBtn(action)
     if action~='Shop' or GameUI.IsTransitioning or GameUI.CurrentWindowId~=nil then return end
     local game=GameBridge.Game()
-    if game then game:Pause(false); GameBridge.PlaySound(CS.AudioConfig.OpenShop); GameUI.OpenWindow(GameUI.Shop) end
+    if game then
+        GameUI.OpenWindow(GameUI.Shop)
+        if GameUI.CurrentWindowId == GameUI.Shop then
+            game:Pause(false)
+            GameBridge.PlaySound(CS.AudioConfig.OpenShop)
+        end
+    end
 end
 function Panel:ExportState() return {baseline=self.baseline,height=self.height,history=self.history,noticed=self.noticed} end
 function Panel:AfterReload(s)

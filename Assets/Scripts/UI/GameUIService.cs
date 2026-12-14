@@ -38,6 +38,8 @@ public static class GameUIService {
                 try {
                     if (!setting) throw new InvalidOperationException("Missing GameUISetting");
                     Frame = setting.CreateUIInstance();
+                    Frame.InstanceCreated += InitializeScreen;
+                    Frame.InstanceRemoving += ReleaseScreen;
                     sceneHandle = SceneManager.GetActiveScene().handle;
                     UnityEngine.Object.DontDestroyOnLoad(Frame.gameObject);
                     EnsureSingleEventSystem();
@@ -61,6 +63,14 @@ public static class GameUIService {
             RuntimeDiagnostics.Log("UI", "Initialized six screens and bound UI camera.");
             foreach (var callback in callbacks) callback?.Invoke();
         } catch (Exception exception) { InitializationFailed(exception); }
+    }
+    private static void InitializeScreen(IScreenController screen) {
+        if (screen is LuaWindowAdapter window) window.InitializeLua();
+        else if (screen is LuaPanelControllerAdapter panel) panel.InitializeLua();
+    }
+    private static void ReleaseScreen(IScreenController screen) {
+        if (screen is LuaWindowAdapter window) window.ReleaseLua();
+        else if (screen is LuaPanelControllerAdapter panel) panel.ReleaseLua();
     }
     private static void InitializationFailed(Exception exception) {
         MonoManager.Instance.RemoveUpdateListener(CompleteInitialization);
